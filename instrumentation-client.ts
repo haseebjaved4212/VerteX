@@ -1,6 +1,15 @@
+/**
+ * @file Next.js client instrumentation hook that initializes PostHog analytics in the browser.
+ * Routes ingestion traffic through `/ingest` (rewritten in `next.config.ts`), enables exception
+ * capture, disables surveys, and logs a configuration error in non-production environments when
+ * the public PostHog project token or host is missing.
+ */
+
 import posthog from "posthog-js";
 
+/** Public PostHog project API token exposed to the browser via env configuration. */
 const token = process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN;
+/** Public PostHog UI/API host configured via env. */
 const host = process.env.NEXT_PUBLIC_POSTHOG_HOST;
 
 if (!token || !host) {

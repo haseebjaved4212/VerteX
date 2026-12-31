@@ -1,5 +1,12 @@
+/**
+ * @file Next.js runtime configuration for the VerteX web application.
+ * Sets up reverse-proxy rewrites for PostHog EU ingestion endpoints, disables trailing-slash
+ * redirects required by PostHog requests, and allowlists Sanity's image CDN for `next/image`.
+ */
+
 import type { NextConfig } from "next";
 
+/** Next.js configuration object defining rewrites, trailing-slash behavior, and image hosts. */
 const nextConfig: NextConfig = {
   async rewrites() {
     return [

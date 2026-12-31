@@ -1,7 +1,14 @@
+/**
+ * @file ESLint flat configuration for the VerteX Next.js web application.
+ * Combines Next.js Core Web Vitals and TypeScript rules while ignoring build outputs,
+ * vendored skill reference bundles, the standalone Sanity Studio workspace, and TypeGen output.
+ */
+
 import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 
+/** Flat ESLint config array consumed by the `npm run lint` command. */
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,

@@ -16,6 +16,8 @@ import { SORTS } from "@/lib/search/types";
 /**
  * The browser's PostHog ids, or nothing at all. An unconfigured PostHog must never be the reason a
  * search fails (the framework rules are explicit about that), so this can only ever return less.
+ *
+ * @returns Optional `distinctId` and `sessionId` strings for server-side event stitching.
  */
 function analyticsIdentity() {
   try {
@@ -35,8 +37,11 @@ const SORT_OPTIONS: { value: SearchSort; label: string }[] = [
   { value: "duration", label: "Shortest First" },
 ];
 
+/** Props for {@link SearchResults}. */
 interface SearchResultsProps {
+  /** Sanitized search query string from the URL. */
   query: string;
+  /** Active sort mode forwarded to `/api/search`. */
   sort: SearchSort;
   /**
    * The search field, rendered between the count line and the toolbar. It lives here rather than in
@@ -46,6 +51,7 @@ interface SearchResultsProps {
   searchField: ReactNode;
 }
 
+/** Discriminated request lifecycle state for {@link SearchResults}. */
 type State =
   | { status: "loading" }
   | { status: "error" }
@@ -55,6 +61,9 @@ type State =
  * The results half of the page. The browser only ever talks to `/api/search` — the MCP, the model,
  * and every token stay on the server (AGENTS.md §5), and every value rendered here comes from the
  * grounded response, never from anything computed locally.
+ *
+ * @param props - Query text, sort option, and slotted search form element.
+ * @returns Loading skeletons, error retry view, or ranked search result cards with sort controls.
  */
 export function SearchResults({ query, sort, searchField }: SearchResultsProps) {
   const router = useRouter();
@@ -187,7 +196,11 @@ export function SearchResults({ query, sort, searchField }: SearchResultsProps) 
   );
 }
 
-/** Matches the card silhouette so the list does not jump when results arrive. */
+/**
+ * Matches the card silhouette so the list does not jump when results arrive.
+ *
+ * @returns An animated placeholder skeleton for a single search result row.
+ */
 function ResultSkeleton() {
   return (
     <div className="flex animate-pulse flex-col gap-4 rounded-lg border border-neutral-200 bg-surface p-4 shadow-sm sm:flex-row sm:gap-6">

@@ -2,17 +2,28 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+/** Single item inside a breadcrumb trail. */
 interface Crumb {
+  /** Visible text for the breadcrumb entry. */
   label: string;
   /** Omit on the current page. */
   href?: string;
 }
 
+/** Props for {@link Breadcrumbs}. */
 interface BreadcrumbsProps {
+  /** Ordered trail of navigation items from root to current page. */
   items: Crumb[];
+  /** Optional CSS classes merged onto the `<nav>` container. */
   className?: string;
 }
 
+/**
+ * Accessible breadcrumb navigation trail marking the final entry as `aria-current="page"`.
+ *
+ * @param props - Breadcrumb items and optional styling classes.
+ * @returns The rendered breadcrumb `<nav>` element.
+ */
 export function Breadcrumbs({ items, className }: BreadcrumbsProps) {
   return (
     <nav aria-label="Breadcrumb" className={className}>

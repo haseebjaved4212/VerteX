@@ -6,19 +6,28 @@ import { SearchInput, type SearchInputSize } from "@/components/ui/search-input"
 import { searchHref } from "@/lib/routes";
 import { MAX_QUERY_LENGTH } from "@/lib/search/types";
 
+/** Props for {@link SearchForm}. */
 interface SearchFormProps {
+  /** HTML `id` shared with the underlying input and targeted by the `⌘K` / `Ctrl+K` shortcut. */
   id?: string;
   /** Pre-fills the field, so the results page shows the query it is displaying. */
   defaultValue?: string;
+  /** Placeholder text displayed when the input is empty. */
   placeholder?: string;
+  /** Accessible label passed to {@link SearchInput}. */
   label?: string;
+  /** Size variant forwarded to {@link SearchInput}. */
   size?: SearchInputSize;
+  /** Optional CSS classes merged onto the `<form>` element. */
   className?: string;
 }
 
 /**
  * The one way into `/search`. Submitting navigates rather than fetching: the URL owns the query, so
  * a search is shareable and the back button works (AGENTS.md §11 — a results page, not a widget).
+ *
+ * @param props - Input configuration, default query value, and optional styling classes.
+ * @returns An accessible `<form role="search">` wrapping {@link SearchInput}.
  */
 export function SearchForm({
   id = "search",

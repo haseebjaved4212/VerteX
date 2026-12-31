@@ -1,6 +1,7 @@
 import { CourseResumeLink } from "@/components/course/course-resume-link";
 import { cn } from "@/lib/utils";
 
+/** Props for {@link CourseProgressBar}. */
 interface CourseProgressBarProps {
   /** 0–100. Presentational for now: learner progress is not tracked yet (AGENTS.md §7). */
   percentComplete: number;
@@ -8,12 +9,16 @@ interface CourseProgressBarProps {
   continueHref: string | null;
   /** Carried onto the resume event. */
   courseSlug: string;
+  /** Optional CSS classes merged onto the sticky bar wrapper. */
   className?: string;
 }
 
 /**
  * The bar pinned to the bottom of the course page. It takes its numbers as props so wiring it to
  * real progress later is a data change, not a markup change.
+ *
+ * @param props - Completion percentage, resume href, course slug, and styling classes.
+ * @returns The sticky course progress footer bar.
  */
 export function CourseProgressBar({
   percentComplete,

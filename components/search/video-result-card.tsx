@@ -9,6 +9,11 @@ import { urlFor } from "@/sanity/lib/image";
 /**
  * A lesson's video matched at a specific moment (AGENTS.md §11). The action watches from that
  * second on the lesson page — the link already carries it, built server-side by `lessonHref`.
+ *
+ * @param props - Component props.
+ * @param props.result - Grounded video moment search hit returned by `/api/search`.
+ * @param props.context - Search telemetry context describing query, sort, and rank position.
+ * @returns A {@link ResultCard} tailored for a timestamped video match.
  */
 export function VideoResultCard({
   result,

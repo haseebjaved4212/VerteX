@@ -9,9 +9,13 @@ import { useWatchDepth } from "@/components/lesson/use-watch-depth";
 import { formatTimestamp } from "@/lib/format";
 import { type ParsedVideo, videoEmbedUrl, videoProviderLabel } from "@/lib/video";
 
+/** Props for {@link LessonVideo}. */
 interface LessonVideoProps {
+  /** Title of the lesson used in the iframe title and screen-reader play label. */
   lessonTitle: string;
+  /** Slug of the lesson attached to play and watch-depth events. */
   lessonSlug: string;
+  /** Slug of the parent course, or `null` if detached. */
   courseSlug: string | null;
   /** The derived "5.1" label, carried onto the completion event. */
   lessonLabel: string | null;
@@ -19,6 +23,7 @@ interface LessonVideoProps {
   video: ParsedVideo | null;
   /** Pre-sized poster URL from the lesson thumbnail. */
   posterUrl: string | null;
+  /** Alt text for the video poster image. */
   posterAlt: string;
   /** Second to open at, from `?t=` — already clamped to the lesson duration on the server. */
   startSeconds: number;
@@ -30,6 +35,9 @@ interface LessonVideoProps {
  * Playback stays on this page through the provider's own embed (AGENTS.md §7) — no custom player.
  * The poster renders first and the iframe only mounts once the learner presses play (or the URL
  * carries a start second), so no third-party frame loads unasked.
+ *
+ * @param props - Video metadata, poster details, deep-link start offset, and analytics context.
+ * @returns A responsive 16:9 video container displaying either the poster or provider embed.
  */
 export function LessonVideo({
   lessonTitle,

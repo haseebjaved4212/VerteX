@@ -3,26 +3,41 @@ import { BarChart3, Clock, FolderClosed } from "lucide-react";
 import { Card, CardFooter } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
+/** Visual arrangement variant for {@link CourseCard}. */
 export type CourseCardLayout = "row" | "stacked";
 
+/** Props for {@link CourseCard}. */
 interface CourseCardProps {
+  /** Course title displayed as the card heading. */
   title: string;
+  /** Short course summary text. */
   description: string;
+  /** Human-readable difficulty level label. */
   level: string;
+  /** Formatted total course duration. */
   duration: string;
+  /** Formatted module count label (e.g. `"12 modules"`). */
   modules: string;
   /** Square brand tile shown with the title. */
   logo?: ReactNode;
   /** `row` puts the logo beside the title; `stacked` puts it above, with a divided meta row. */
   layout?: CourseCardLayout;
+  /** Optional CSS classes merged onto the card root. */
   className?: string;
 }
 
+/** Props for the internal {@link Meta} row renderer. */
 type MetaProps = Pick<CourseCardProps, "level" | "duration" | "modules"> & {
   /** The stacked card spreads the row across a narrow column, so it runs tighter. */
   tight?: boolean;
 };
 
+/**
+ * Renders the course metadata items (level, duration, and module count) with Lucide icons.
+ *
+ * @param props - Metadata labels and spacing density flag.
+ * @returns Fragment of icon-prefixed metadata spans.
+ */
 function Meta({ level, duration, modules, tight = false }: MetaProps) {
   // Not cn(): tailwind-merge reads the custom `text-small` utility as a colour class and would
   // drop it in favour of `text-neutral-500`.
@@ -49,6 +64,13 @@ function Meta({ level, duration, modules, tight = false }: MetaProps) {
   );
 }
 
+/**
+ * Displays a summary card for a course in either a compact horizontal `row` layout
+ * or a catalog `stacked` layout with a fallback initial tile when no logo is supplied.
+ *
+ * @param props - Course details, optional custom logo, layout mode, and classes.
+ * @returns The rendered course card element.
+ */
 export function CourseCard({
   title,
   description,

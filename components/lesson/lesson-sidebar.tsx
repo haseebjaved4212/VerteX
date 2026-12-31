@@ -10,12 +10,17 @@ import { formatDuration } from "@/lib/format";
 import { courseHref, lessonHref } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
+/** Props for {@link LessonSidebar}. */
 interface LessonSidebarProps {
+  /** Display title of the parent course. */
   courseTitle: string | null;
+  /** URL slug of the parent course for the back link. */
   courseSlug: string | null;
   /** Pre-sized course tile URL, or null when the course has no cover image. */
   courseImageUrl: string | null;
+  /** Alt text for the course thumbnail image. */
   courseImageAlt: string;
+  /** Ordered curriculum modules with active-lesson state. */
   modules: CurriculumModule[];
   /**
    * 0–100. Presentational for now: learner progress is not tracked yet (AGENTS.md §7), so it
@@ -24,12 +29,16 @@ interface LessonSidebarProps {
   percentComplete: number;
   /** Modules the learner has finished, shown with a check instead of a chevron. */
   completedModuleKeys?: string[];
+  /** Optional CSS classes merged onto the sidebar container. */
   className?: string;
 }
 
 /**
  * The curriculum rail beside the video. The module holding the current lesson starts expanded and
  * its rows carry the "Now playing" treatment, which is derived from the URL, not from progress.
+ *
+ * @param props - Course header details, curriculum modules, completion state, and styling classes.
+ * @returns The responsive collapsible curriculum sidebar.
  */
 export function LessonSidebar({
   courseTitle,
@@ -279,7 +288,13 @@ export function LessonSidebar({
   );
 }
 
-/** Rendered only once progress exists; kept here so the sidebar's completed state has one home. */
+/**
+ * Rendered only once progress exists; kept here so the sidebar's completed state has one home.
+ *
+ * @param props - Component props.
+ * @param props.className - Optional CSS classes merged onto the badge span.
+ * @returns Circular checkmark icon indicating module completion.
+ */
 export function CompletedMark({ className }: { className?: string }) {
   return (
     <span

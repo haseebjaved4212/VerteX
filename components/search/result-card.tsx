@@ -9,17 +9,25 @@ import { ANALYTICS_EVENTS } from "@/lib/analytics/events";
 import type { SearchResultContext } from "@/lib/analytics/search-result-context";
 import type { SearchResult } from "@/lib/search/types";
 
+/** Props for {@link ResultCard}. */
 interface ResultCardProps {
+  /** Target URL for the card link (lesson page or timestamped video deep link). */
   href: string;
   /** The grounded result this card renders, and the search it came from. */
   result: SearchResult;
+  /** Search context attached to the `search_result_opened` analytics event. */
   context: SearchResultContext;
   /** The left panel: a video thumbnail or a key-points summary. */
   media: ReactNode;
+  /** Display name of the parent course. */
   courseTitle: string;
+  /** Sanity image reference for the course icon, or `null` for an initial fallback. */
   courseIconRef: string | null;
+  /** Result-kind badge configuration shown in the card header. */
   badge: { variant: BadgeVariant; label: string };
+  /** Matched lesson heading text. */
   title: string;
+  /** Grounded explanation or matched excerpt for the result. */
   description: string;
   /** The meta line under the description, e.g. "Lesson 5.1 · Data Fetching & Caching". */
   meta: ReactNode;
@@ -32,6 +40,9 @@ interface ResultCardProps {
  *
  * The whole card is the link — the "Watch from…" / "View lesson" affordances are spans inside it, so
  * there is exactly one tab stop per result and no nested anchors.
+ *
+ * @param props - Card slots, grounded search result, and analytics context.
+ * @returns An interactive Next.js `<Link>` styled as a search result card.
  */
 export function ResultCard({
   href,

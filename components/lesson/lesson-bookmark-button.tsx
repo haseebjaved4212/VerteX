@@ -6,6 +6,10 @@ import posthog from "posthog-js";
 /**
  * Presentational, like the header's notification bell (AGENTS.md §7): there is no bookmark store,
  * so the button only reports intent to analytics.
+ *
+ * @param props - Component props.
+ * @param props.lessonSlug - Slug of the lesson attached to the `lesson_bookmarked` event.
+ * @returns An accessible bookmark icon button.
  */
 export function LessonBookmarkButton({ lessonSlug }: { lessonSlug: string }) {
   return (

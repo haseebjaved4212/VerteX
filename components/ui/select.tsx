@@ -2,18 +2,30 @@ import type { ComponentPropsWithoutRef } from "react";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+/** Option item rendered inside {@link Select}. */
 interface SelectOption {
+  /** Submitted/controlled option value. */
   value: string;
+  /** Visible option text. */
   label: string;
 }
 
+/** Props for {@link Select}. */
 interface SelectProps extends Omit<ComponentPropsWithoutRef<"select">, "className" | "children"> {
+  /** Available choices rendered as `<option>` elements. */
   options: SelectOption[];
   /** Accessible label; visually hidden by default. */
   label?: string;
+  /** Optional CSS classes merged onto the outer wrapper. */
   className?: string;
 }
 
+/**
+ * Native `<select>` styled with a custom chevron icon and screen-reader-only label.
+ *
+ * @param props - Options list, accessible label, classes, and native `<select>` attributes.
+ * @returns The rendered select dropdown wrapper.
+ */
 export function Select({ id = "select", label = "Sort by", options, className, ...props }: SelectProps) {
   return (
     <div className={cn("relative w-full", className)}>

@@ -66,6 +66,13 @@ const components: PortableTextComponents = {
   },
 };
 
+/**
+ * Renders Portable Text lesson notes using Vertex's local custom serializers.
+ *
+ * @param props - Component props.
+ * @param props.notes - Sanity Portable Text block array to render.
+ * @returns A vertically stacked container of formatted note blocks.
+ */
 export function LessonNotes({ notes }: { notes: BlockContent }) {
   return (
     <div className="flex flex-col gap-5">

@@ -5,22 +5,29 @@ import { NotebookPen } from "lucide-react";
 import posthog from "posthog-js";
 import { cn } from "@/lib/utils";
 
+/** Identifier union for available lesson detail tabs. */
 type TabId = "content" | "notes";
 
+/** Ordered tab definitions rendered by {@link LessonTabs}. */
 const TABS: { id: TabId; label: string }[] = [
   { id: "content", label: "Lesson Content" },
   { id: "notes", label: "Notes" },
 ];
 
+/** Props for {@link LessonTabs}. */
 interface LessonTabsProps {
   /** Server-rendered lesson body. */
   children: ReactNode;
+  /** Slug of the lesson attached to the `lesson_tab_changed` event. */
   lessonSlug: string;
 }
 
 /**
  * Lesson Content / Notes. The Notes tab is presentational (AGENTS.md §7) — there is no note store
  * and nothing here writes.
+ *
+ * @param props - Lesson body content and lesson slug for telemetry.
+ * @returns Accessible tablist and associated tabpanels.
  */
 export function LessonTabs({ children, lessonSlug }: LessonTabsProps) {
   const [active, setActive] = useState<TabId>("content");

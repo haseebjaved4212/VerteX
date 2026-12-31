@@ -1,14 +1,20 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
+/** Props for {@link PageFrame}. */
 interface PageFrameProps {
+  /** Page content rendered inside the centered framed column. */
   children: ReactNode;
+  /** Optional CSS classes merged onto the outer gutter container. */
   className?: string;
 }
 
 /**
  * The framed page column: a fixed-width canvas centred in the viewport, with hairline rules on
  * both edges and faint diagonal stripes filling the gutters beyond them.
+ *
+ * @param props - Children and optional outer container classes.
+ * @returns The framed page wrapper element.
  */
 export function PageFrame({ children, className }: PageFrameProps) {
   return (

@@ -1,8 +1,10 @@
 import { CheckCircle2, CirclePlay, LoaderCircle, Lock } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+/** Supported learning item status keys for {@link StatusIndicator}. */
 export type Status = "in-progress" | "completed" | "now-playing" | "locked";
 
+/** Default display label and icon tone class keyed by {@link Status}. */
 const config: Record<Status, { label: string; className: string }> = {
   "in-progress": { label: "In Progress", className: "text-primary-500" },
   completed: { label: "Completed", className: "text-success" },
@@ -10,13 +12,22 @@ const config: Record<Status, { label: string; className: string }> = {
   locked: { label: "Locked", className: "text-neutral-700" },
 };
 
+/** Props for {@link StatusIndicator}. */
 interface StatusIndicatorProps {
+  /** Learning state determining icon and default text color. */
   status: Status;
   /** Override the default label. */
   label?: string;
+  /** Optional CSS classes merged onto the wrapper span. */
   className?: string;
 }
 
+/**
+ * Inline status indicator pairing a state-specific Lucide icon with a label.
+ *
+ * @param props - Status variant, optional label override, and styling classes.
+ * @returns An inline flex span containing the icon and label.
+ */
 export function StatusIndicator({ status, label, className }: StatusIndicatorProps) {
   const { label: defaultLabel, className: tone } = config[status];
 

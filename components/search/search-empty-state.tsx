@@ -6,6 +6,8 @@ import { coursesHref } from "@/lib/routes";
 /**
  * The "can't find it?" strip. It closes the result list and doubles as the zero-result state, which
  * §11 requires to point at the full catalog.
+ *
+ * @returns A highlighted prompt banner linking to `/courses`.
  */
 export function SearchEmptyState() {
   return (

@@ -6,15 +6,24 @@ import { formatDuration } from "@/lib/format";
 import { lessonHref } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
+/** Props for {@link LessonFooterNav}. */
 interface LessonFooterNavProps {
+  /** Previous lesson in curriculum order, or `null` at the start. */
   previous: CurriculumLesson | null;
+  /** Next lesson in curriculum order, or `null` at the end. */
   next: CurriculumLesson | null;
   /** The lesson being navigated away from, so the move has a direction in analytics. */
   currentLessonSlug: string;
+  /** Optional CSS classes merged onto the `<nav>` container. */
   className?: string;
 }
 
-/** Moves through the curriculum in order: the lesson before and after this one. */
+/**
+ * Moves through the curriculum in order: the lesson before and after this one.
+ *
+ * @param props - Adjacent lesson descriptors, current lesson slug, and optional classes.
+ * @returns The rendered footer `<nav>`, or `null` when neither neighbor exists.
+ */
 export function LessonFooterNav({
   previous,
   next,

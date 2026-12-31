@@ -2,14 +2,22 @@ import Image from "next/image";
 import { urlFor } from "@/sanity/lib/image";
 import { cn } from "@/lib/utils";
 
+/** Props for {@link CourseIcon}. */
 interface CourseIconProps {
   /** Sanity asset ref for the course cover. Falls back to an initial tile when absent. */
   iconRef: string | null;
+  /** Course title whose first character is used for the fallback initial tile. */
   courseTitle: string;
+  /** Optional CSS classes merged onto the tile element. */
   className?: string;
 }
 
-/** The small square course tile shown beside the course name on every search result. */
+/**
+ * The small square course tile shown beside the course name on every search result.
+ *
+ * @param props - Cover image reference, fallback title, and optional classes.
+ * @returns Either a cropped Sanity image or a dark initial tile.
+ */
 export function CourseIcon({ iconRef, courseTitle, className }: CourseIconProps) {
   const classes = cn("size-6 shrink-0 overflow-hidden rounded-[6px]", className);
 

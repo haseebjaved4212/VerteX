@@ -6,15 +6,23 @@ import { CourseHeroActions } from "@/components/course/course-hero-actions";
 import { urlFor } from "@/sanity/lib/image";
 import { formatCount, formatDuration, formatLevel, pluralize } from "@/lib/format";
 
+/** Non-null course payload returned by `COURSE_BY_SLUG_QUERY`. */
 type Course = NonNullable<COURSE_BY_SLUG_QUERY_RESULT>;
 
+/** Props for {@link CourseHero}. */
 interface CourseHeroProps {
+  /** Full course record fetched from Sanity. */
   course: Course;
   /** First lesson of the course, or null when the curriculum is empty. */
   continueHref: string | null;
 }
 
-/** Cover art, marketing copy, the derived meta row, and the two calls to action. */
+/**
+ * Cover art, marketing copy, the derived meta row, and the two calls to action.
+ *
+ * @param props - Course document data and optional resume href.
+ * @returns The rendered course hero layout.
+ */
 export function CourseHero({ course, continueHref }: CourseHeroProps) {
   const level = formatLevel(course.level);
   const duration = formatDuration(course.durationSeconds);

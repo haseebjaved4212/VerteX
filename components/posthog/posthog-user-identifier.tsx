@@ -10,6 +10,8 @@ import posthog from "posthog-js";
  *
  * posthog.reset() is only called on the logout transition (previously identified
  * → now anonymous) to preserve the anonymous distinct ID on plain page loads.
+ *
+ * @returns `null` because this component renders no visible UI.
  */
 export function PostHogUserIdentifier() {
   const { user, isLoaded } = useUser();

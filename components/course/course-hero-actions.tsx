@@ -5,6 +5,7 @@ import posthog from "posthog-js";
 import { CourseResumeLink } from "@/components/course/course-resume-link";
 import { Button } from "@/components/ui/button";
 
+/** Props for {@link CourseHeroActions}. */
 interface CourseHeroActionsProps {
   /** Href for the first lesson; null when the curriculum is empty. */
   continueHref: string | null;
@@ -15,6 +16,9 @@ interface CourseHeroActionsProps {
 /**
  * The "Continue Learning" and "Bookmark" action buttons on the course hero.
  * Extracted as a client component so PostHog captures can fire in the browser.
+ *
+ * @param props - Resume destination link and course slug for telemetry.
+ * @returns Action button row for the course hero.
  */
 export function CourseHeroActions({ continueHref, courseSlug }: CourseHeroActionsProps) {
   return (

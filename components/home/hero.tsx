@@ -3,6 +3,12 @@ import Link from "next/link";
 import { SearchForm } from "@/components/search/search-form";
 import { buttonClasses } from "@/components/ui/button";
 
+/**
+ * Landing page hero section featuring the headline, value proposition, primary CTA to `/courses`,
+ * and an embedded natural-language search form.
+ *
+ * @returns The rendered hero `<section>`.
+ */
 export function Hero() {
   return (
     <section className="flex flex-col items-center px-6 pt-14 pb-16 text-center sm:px-12 sm:pt-16 sm:pb-20 xl:px-18 xl:pt-20 xl:pb-24">

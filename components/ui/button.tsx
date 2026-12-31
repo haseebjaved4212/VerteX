@@ -1,14 +1,18 @@
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
+/** Visual hierarchy variants for button primitives. */
 export type ButtonVariant = "primary" | "secondary" | "tertiary" | "text";
+/** Size presets for button primitives. */
 export type ButtonSize = "xl" | "lg" | "md";
 
+/** Shared base Tailwind classes for all button variants and sizes. */
 const base =
   "inline-flex items-center justify-center gap-2 rounded-md font-sans font-medium whitespace-nowrap " +
   "transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 " +
   "focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed";
 
+/** Height, padding, and font-size classes keyed by {@link ButtonSize}. */
 const sizes: Record<ButtonSize, string> = {
   /** Hero call to action. */
   xl: "h-16 gap-4 px-7 text-[17px]",
@@ -16,6 +20,7 @@ const sizes: Record<ButtonSize, string> = {
   md: "h-11 px-3 text-[14px]",
 };
 
+/** Default surface, border, and text classes keyed by {@link ButtonVariant}. */
 const variants: Record<ButtonVariant, string> = {
   primary: "bg-primary-500 text-white",
   secondary: "border border-primary-500 bg-transparent text-primary-500",
@@ -23,6 +28,7 @@ const variants: Record<ButtonVariant, string> = {
   text: "px-0 text-primary-500",
 };
 
+/** Interactive hover classes keyed by {@link ButtonVariant}. */
 const hoverVariants: Record<ButtonVariant, string> = {
   primary: "hover:bg-primary-600",
   secondary: "hover:bg-primary-100",
@@ -38,6 +44,7 @@ const hoverStatic: Record<ButtonVariant, string> = {
   text: "text-primary-600",
 };
 
+/** Disabled state classes keyed by {@link ButtonVariant}. */
 const disabledVariants: Record<ButtonVariant, string> = {
   primary: "bg-primary-100 text-primary-300",
   secondary: "border-primary-200 text-primary-300",
@@ -48,6 +55,9 @@ const disabledVariants: Record<ButtonVariant, string> = {
 /**
  * Button appearance as a class string, for elements that cannot be a `Button`/`ButtonLink` —
  * chiefly `next/link`, which must render its own anchor to keep prefetching.
+ *
+ * @param options - Optional variant, size, and extra CSS classes.
+ * @returns Merged Tailwind class string for button styling.
  */
 export function buttonClasses({
   variant = "primary",
@@ -61,20 +71,32 @@ export function buttonClasses({
   return cn(base, sizes[size], variants[variant], hoverVariants[variant], className);
 }
 
+/** Shared visual props for {@link Button} and {@link ButtonLink}. */
 interface ButtonBaseProps {
+  /** Button visual style variant. Defaults to `"primary"`. */
   variant?: ButtonVariant;
+  /** Button size preset. Defaults to `"lg"`. */
   size?: ButtonSize;
   /** Icon rendered after the label. */
   icon?: ReactNode;
   /** Renders the hover appearance without a pointer, for documentation. */
   hovered?: boolean;
+  /** Button label content. */
   children: ReactNode;
+  /** Optional CSS classes merged onto the element. */
   className?: string;
 }
 
+/** Props accepted by {@link Button}. */
 type ButtonProps = ButtonBaseProps &
   Omit<ComponentPropsWithoutRef<"button">, "children" | "className">;
 
+/**
+ * Primary HTML `<button>` primitive implementing Vertex variants, sizes, and disabled/hover states.
+ *
+ * @param props - Button appearance props plus native `<button>` attributes.
+ * @returns A styled `<button>` element.
+ */
 export function Button({
   variant = "primary",
   size = "lg",
@@ -104,9 +126,16 @@ export function Button({
   );
 }
 
+/** Props accepted by {@link ButtonLink}. */
 type ButtonLinkProps = ButtonBaseProps &
   Omit<ComponentPropsWithoutRef<"a">, "children" | "className">;
 
+/**
+ * Styled anchor (`<a>`) primitive sharing appearance rules with {@link Button}.
+ *
+ * @param props - Button appearance props plus native `<a>` attributes.
+ * @returns A styled `<a>` element.
+ */
 export function ButtonLink({
   variant = "primary",
   size = "lg",

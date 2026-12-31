@@ -6,15 +6,23 @@ import { formatDuration, formatLevel, pluralize } from "@/lib/format";
 import { courseHref } from "@/lib/routes";
 import { urlFor } from "@/sanity/lib/image";
 
+/** Course summary item shape returned by `COURSES_LIST_QUERY`. */
 type Course = COURSES_LIST_QUERY_RESULT[number];
 
+/** Props for {@link CourseGrid}. */
 interface CourseGridProps {
+  /** List of courses retrieved from Sanity. */
   courses: Course[];
   /** Show only the first n courses — the home page previews a single row. */
   limit?: number;
 }
 
-/** The catalog card grid, shared by the home page preview and the full catalog. */
+/**
+ * The catalog card grid, shared by the home page preview and the full catalog.
+ *
+ * @param props - Courses list and optional item limit.
+ * @returns A responsive grid list of linked course cards.
+ */
 export function CourseGrid({ courses, limit }: CourseGridProps) {
   const visible = courses.filter((course) => course.slug !== null).slice(0, limit);
 

@@ -1,12 +1,21 @@
 import { cn } from "@/lib/utils";
 
+/** Props for {@link Logo} and {@link LogoMark}. */
 interface LogoProps {
+  /** Optional CSS classes merged onto the root element. */
   className?: string;
   /** Size of the mark in px. The wordmark scales with it. */
   size?: number;
+  /** Whether to display the "Vertex" text wordmark beside the mark. */
   showWordmark?: boolean;
 }
 
+/**
+ * Renders the geometric Vertex triangle SVG emblem without the wordmark.
+ *
+ * @param props - Sizing and styling props.
+ * @returns An accessible inline SVG logo mark.
+ */
 export function LogoMark({ size = 28, className }: Omit<LogoProps, "showWordmark">) {
   return (
     <svg
@@ -27,6 +36,12 @@ export function LogoMark({ size = 28, className }: Omit<LogoProps, "showWordmark
   );
 }
 
+/**
+ * Renders the Vertex brand mark with an optional proportionally scaled wordmark.
+ *
+ * @param props - Logo sizing, wordmark visibility, and styling props.
+ * @returns An inline flex container holding the mark and optional wordmark.
+ */
 export function Logo({ size = 28, showWordmark = true, className }: LogoProps) {
   return (
     <span className={cn("inline-flex items-center gap-2", className)}>

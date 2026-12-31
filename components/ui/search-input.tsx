@@ -2,8 +2,10 @@ import type { ComponentPropsWithoutRef } from "react";
 import { Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+/** Size presets supported by {@link SearchInput}. */
 export type SearchInputSize = "md" | "lg";
 
+/** Props for {@link SearchInput}. */
 interface SearchInputProps extends Omit<ComponentPropsWithoutRef<"input">, "className" | "type" | "size"> {
   /** Accessible label; visually hidden by default. */
   label?: string;
@@ -11,24 +13,34 @@ interface SearchInputProps extends Omit<ComponentPropsWithoutRef<"input">, "clas
   shortcut?: string | null;
   /** `lg` is the hero field: taller, roomier, larger placeholder. */
   size?: SearchInputSize;
+  /** Optional CSS classes merged onto the outer wrapper. */
   className?: string;
 }
 
+/** Outer field height, spacing, and padding classes keyed by {@link SearchInputSize}. */
 const fields: Record<SearchInputSize, string> = {
   md: "h-11 gap-3 px-4",
   lg: "h-16 gap-4 px-6 sm:h-[88px] sm:gap-5 sm:px-10",
 };
 
+/** Magnifying glass icon dimensions keyed by {@link SearchInputSize}. */
 const icons: Record<SearchInputSize, string> = {
   md: "size-5",
   lg: "size-6",
 };
 
+/** Input font-size classes keyed by {@link SearchInputSize}. */
 const inputs: Record<SearchInputSize, string> = {
   md: "text-body",
   lg: "text-body-lg sm:text-[18px]",
 };
 
+/**
+ * Styled search text input with an icon, visually hidden label, and optional keyboard shortcut badge.
+ *
+ * @param props - Search input configuration plus native `<input>` attributes.
+ * @returns The rendered search field container.
+ */
 export function SearchInput({
   id = "search",
   label = "Search",

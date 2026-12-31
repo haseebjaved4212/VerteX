@@ -3,15 +3,26 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardFooter } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
+/** Props for {@link LessonCard}. */
 interface LessonCardProps {
+  /** Lesson title displayed as the card heading. */
   title: string;
+  /** Short description of the lesson topic. */
   description: string;
   /** Module label derived from order, e.g. "Module 5". */
   moduleLabel: string;
+  /** Destination URL for opening the lesson page. */
   href: string;
+  /** Optional CSS classes merged onto the card root. */
   className?: string;
 }
 
+/**
+ * Compact card previewing a lesson match with a badge, summary, module label, and link.
+ *
+ * @param props - Lesson metadata, destination link, and styling classes.
+ * @returns The rendered lesson card element.
+ */
 export function LessonCard({ title, description, moduleLabel, href, className }: LessonCardProps) {
   return (
     <Card className={cn("gap-3", className)}>

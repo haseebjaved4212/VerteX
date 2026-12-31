@@ -3,13 +3,16 @@
 import { useEffect, useRef } from "react";
 import posthog from "posthog-js";
 
+/** Props for {@link ViewTracker}. */
 interface ViewTrackerProps {
+  /** PostHog event name to capture on mount or when `viewKey` changes. */
   event: string;
   /**
    * What makes this view distinct — a course slug, say. Moving between two pages of the same dynamic
    * route can reuse the component instance, and without this the second view would go unreported.
    */
   viewKey?: string;
+  /** Optional event properties sent along with the capture payload. */
   properties?: Record<string, unknown>;
 }
 
@@ -19,6 +22,9 @@ interface ViewTrackerProps {
  *
  * A view is one of the few captures that genuinely belongs in an effect: there is no handler to hang
  * it on, and the mount *is* the event.
+ *
+ * @param props - Component props specifying the event name, deduplication key, and properties.
+ * @returns `null` because this component renders no visible UI.
  */
 export function ViewTracker({ event, viewKey, properties }: ViewTrackerProps) {
   // Properties are an inline object literal at every call site, so a new reference arrives on each

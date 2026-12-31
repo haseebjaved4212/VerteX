@@ -3,17 +3,28 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardFooter } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
+/** Props for {@link LessonVideoCard}. */
 interface LessonVideoCardProps {
+  /** Title describing the matched video topic or lesson. */
   title: string;
+  /** Short snippet describing what is covered at the matched timestamp. */
   description: string;
   /** Lesson label derived from module/lesson order, e.g. "Lesson 5.1". */
   lessonLabel: string;
   /** Formatted timestamp of the matched moment, e.g. "12:45". */
   timestamp: string;
+  /** Deep-link URL to the lesson page at the matched timestamp. */
   href: string;
+  /** Optional CSS classes merged onto the card root. */
   className?: string;
 }
 
+/**
+ * Compact card previewing a video moment match with a badge, timestamp, and deep link.
+ *
+ * @param props - Video moment metadata, destination link, and styling classes.
+ * @returns The rendered video card element.
+ */
 export function LessonVideoCard({
   title,
   description,

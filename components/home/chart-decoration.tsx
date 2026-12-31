@@ -6,11 +6,18 @@ const clusters = [
   [62, 78, 96, 66, 84],
 ];
 
+/** Props for {@link ChartDecoration}. */
 interface ChartDecorationProps {
+  /** Optional CSS classes merged onto the decorative wrapper. */
   className?: string;
 }
 
-/** Soft orange bars fading upward, cropped by the bottom of the page. Purely decorative. */
+/**
+ * Soft orange bars fading upward, cropped by the bottom of the page. Purely decorative.
+ *
+ * @param props - Optional wrapper styling props.
+ * @returns An `aria-hidden` decorative bar chart backdrop.
+ */
 export function ChartDecoration({ className }: ChartDecorationProps) {
   return (
     <div

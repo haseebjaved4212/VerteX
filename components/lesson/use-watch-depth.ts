@@ -25,12 +25,17 @@ import {
 /** Depth is only ever checked on a tick, so this also bounds how late a milestone can be. */
 const TICK_MS = 5_000;
 
+/** Options passed to {@link useWatchDepth}. */
 interface WatchDepthOptions {
   /** Depth is only measured while this is true. */
   isPlaying: boolean;
+  /** Slug of the lesson currently playing. */
   lessonSlug: string;
+  /** Slug of the parent course, or `null` if detached. */
   courseSlug: string | null;
+  /** Derived curriculum label (e.g. `"5.1"`), carried onto completion events. */
   lessonLabel: string | null;
+  /** Video embed provider name (e.g. `"youtube"`), or `null`. */
   provider: string | null;
   /** The lesson's stored runtime. Depth is unmeasurable without it, so the hook stays idle. */
   durationSeconds: number | null;
@@ -38,6 +43,12 @@ interface WatchDepthOptions {
   startSeconds: number;
 }
 
+/**
+ * Tracks approximate video watch-depth milestones and completion events in PostHog using
+ * visible-tab elapsed playback time rather than iframe player events.
+ *
+ * @param options - Playback state, lesson metadata, runtime duration, and start offset.
+ */
 export function useWatchDepth({
   isPlaying,
   lessonSlug,

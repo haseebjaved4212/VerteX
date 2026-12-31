@@ -1,13 +1,21 @@
 import { cn } from "@/lib/utils";
 
+/** Props for {@link Avatar}. */
 interface AvatarProps {
   /** Full name of the person; initials are derived from it. */
   name: string;
   /** Diameter in px. */
   size?: number;
+  /** Optional CSS classes merged onto the avatar element. */
   className?: string;
 }
 
+/**
+ * Extracts up to two uppercase initials from a person's full name.
+ *
+ * @param name - Full display name.
+ * @returns One or two uppercase initial characters.
+ */
 function initials(name: string) {
   return name
     .split(/\s+/)
@@ -17,7 +25,12 @@ function initials(name: string) {
     .join("");
 }
 
-/** Circular avatar. Renders initials until a real image source exists. */
+/**
+ * Circular avatar. Renders initials until a real image source exists.
+ *
+ * @param props - Person name, diameter, and optional classes.
+ * @returns An accessible circular avatar span.
+ */
 export function Avatar({ name, size = 48, className }: AvatarProps) {
   return (
     <span

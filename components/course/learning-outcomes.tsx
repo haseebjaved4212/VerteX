@@ -11,7 +11,9 @@ import {
 } from "lucide-react";
 import type { COURSE_BY_SLUG_QUERY_RESULT } from "@/sanity.types";
 
+/** Non-null course payload returned by `COURSE_BY_SLUG_QUERY`. */
 type Course = NonNullable<COURSE_BY_SLUG_QUERY_RESULT>;
+/** Single learning outcome object inside a course. */
 type Outcome = NonNullable<Course["learningOutcomes"]>[number];
 
 /** Mirrors the icon list in `studio/schemaTypes/objects/learningOutcome.ts`. */
@@ -26,11 +28,18 @@ const icons: Record<NonNullable<Outcome["icon"]>, LucideIcon> = {
   workflow: Workflow,
 };
 
+/** Props for {@link LearningOutcomes}. */
 interface LearningOutcomesProps {
+  /** Ordered list of course learning outcomes to render. */
   outcomes: Outcome[];
 }
 
-/** The "What you'll learn" panel: a bordered canvas panel holding a two-column card grid. */
+/**
+ * The "What you'll learn" panel: a bordered canvas panel holding a two-column card grid.
+ *
+ * @param props - List of learning outcome items from Sanity.
+ * @returns The rendered learning outcomes `<section>`.
+ */
 export function LearningOutcomes({ outcomes }: LearningOutcomesProps) {
   return (
     <section

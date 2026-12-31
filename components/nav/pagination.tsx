@@ -2,15 +2,25 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+/** Props for {@link Pagination}. */
 interface PaginationProps {
+  /** 1-indexed active page number. */
   currentPage: number;
+  /** Total number of available pages. */
   totalPages: number;
   /** Builds the href for a page number. */
   buildHref: (page: number) => string;
+  /** Optional CSS classes merged onto the `<nav>` container. */
   className?: string;
 }
 
-/** Pages around the current one, with "…" standing in for skipped ranges. */
+/**
+ * Pages around the current one, with "…" standing in for skipped ranges.
+ *
+ * @param currentPage - 1-indexed active page number.
+ * @param totalPages - Total number of pages.
+ * @returns Ordered list of page numbers and `"ellipsis"` markers.
+ */
 function pageItems(currentPage: number, totalPages: number): Array<number | "ellipsis"> {
   if (totalPages <= 5) {
     return Array.from({ length: totalPages }, (_, index) => index + 1);
@@ -33,10 +43,17 @@ function pageItems(currentPage: number, totalPages: number): Array<number | "ell
   return items;
 }
 
+/** Shared Tailwind classes for pagination buttons, links, and ellipses. */
 const cell =
   "inline-flex size-9 items-center justify-center rounded-sm text-body transition-colors " +
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2";
 
+/**
+ * Accessible pagination bar with previous/next controls, active page highlight, and ellipses.
+ *
+ * @param props - Current page, total page count, link builder, and optional classes.
+ * @returns The rendered pagination `<nav>` element.
+ */
 export function Pagination({ currentPage, totalPages, buildHref, className }: PaginationProps) {
   const items = pageItems(currentPage, totalPages);
   const hasPrevious = currentPage > 1;

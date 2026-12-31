@@ -5,15 +5,25 @@ import posthog from "posthog-js";
 
 import { ANALYTICS_EVENTS } from "@/lib/analytics/events";
 
+/** Props for {@link LessonViewTracker}. */
 interface LessonViewTrackerProps {
+  /** Slug of the viewed lesson. */
   lessonSlug: string;
+  /** Derived curriculum label (e.g. `"5.1"`), or `null` if unavailable. */
   lessonLabel: string | null;
+  /** Slug of the parent course, or `null` if unavailable. */
   courseSlug: string | null;
   /** From `?t=`. Anything above zero means the learner arrived mid-lesson. */
   startSeconds: number;
 }
 
-/** Captures the lesson view once per mount (AGENTS.md §7 engagement events). */
+/**
+ * Captures the lesson view once per mount (AGENTS.md §7 engagement events) and fires a
+ * separate `lesson_resumed` event when the learner deep-links past `0` seconds.
+ *
+ * @param props - Lesson identifiers and deep-link start offset.
+ * @returns `null` because this component renders no visible UI.
+ */
 export function LessonViewTracker({
   lessonSlug,
   lessonLabel,

@@ -1,10 +1,17 @@
 import { CircleCheck, Lightbulb } from "lucide-react";
 
+/** Props for {@link LessonKeyPoints}. */
 interface LessonKeyPointsProps {
+  /** Short takeaway bullet strings authored for the lesson. */
   points: string[];
 }
 
-/** The "In this lesson you will:" checklist. */
+/**
+ * The "In this lesson you will:" checklist.
+ *
+ * @param props - Key takeaway strings to display.
+ * @returns The rendered key points `<section>`.
+ */
 export function LessonKeyPoints({ points }: LessonKeyPointsProps) {
   return (
     <section aria-labelledby="lesson-key-points">
@@ -23,7 +30,13 @@ export function LessonKeyPoints({ points }: LessonKeyPointsProps) {
   );
 }
 
-/** The tinted pro tip panel. */
+/**
+ * The tinted pro tip panel.
+ *
+ * @param props - Component props.
+ * @param props.tip - Tip copy rendered inside the callout.
+ * @returns The rendered `<aside>` pro tip callout.
+ */
 export function LessonProTip({ tip }: { tip: string }) {
   return (
     <aside className="flex gap-4 rounded-md bg-primary-100 p-6">

@@ -1,12 +1,21 @@
 import { cn } from "@/lib/utils";
 
+/** Props for {@link ProgressBar}. */
 interface ProgressBarProps {
   /** Completion percentage, 0–100. */
   value: number;
+  /** Whether to show the numeric `"X% complete"` label beside the bar. */
   showLabel?: boolean;
+  /** Optional CSS classes merged onto the wrapper element. */
   className?: string;
 }
 
+/**
+ * Accessible horizontal progress bar clamping input values to the 0–100 range.
+ *
+ * @param props - Progress value, label visibility toggle, and optional classes.
+ * @returns A progressbar indicator with optional completion text.
+ */
 export function ProgressBar({ value, showLabel = true, className }: ProgressBarProps) {
   const clamped = Math.min(100, Math.max(0, Math.round(value)));
 

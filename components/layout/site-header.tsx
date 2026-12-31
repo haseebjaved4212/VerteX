@@ -4,12 +4,21 @@ import { Navbar } from "@/components/nav/navbar";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
+/** Props for {@link SiteHeader}. */
 interface SiteHeaderProps {
   /** href of the nav link to mark as current. */
   activeHref?: string;
+  /** Optional CSS classes merged onto the `<header>` element. */
   className?: string;
 }
 
+/**
+ * Top site header containing the primary navigation bar and Clerk authentication controls
+ * (notifications button and user avatar when signed in, or sign-in/sign-up modal triggers when signed out).
+ *
+ * @param props - Active nav route and optional styling classes.
+ * @returns The rendered site `<header>` element.
+ */
 export function SiteHeader({ activeHref, className }: SiteHeaderProps) {
   return (
     <header

@@ -10,21 +10,32 @@ import {
 } from "lucide-react";
 import posthog from "posthog-js";
 
+/** Supported resource categories for lesson attachments. */
 type ResourceType = "code" | "link" | "pdf" | "repo" | "slides";
 
+/** Single lesson resource entry fetched from Sanity. */
 interface Resource {
+  /** Sanity array key identifying the resource. */
   _key: string;
+  /** Resource category used to pick an icon. */
   type: ResourceType | null;
+  /** Display title of the resource card. */
   title: string | null;
+  /** Short descriptive text explaining the resource. */
   description: string | null;
+  /** Target URL; only `https://` URLs are rendered as links. */
   url: string | null;
 }
 
+/** Props for {@link LessonResources}. */
 interface LessonResourcesProps {
+  /** List of resources attached to the lesson. */
   resources: Resource[];
+  /** Lesson slug attached to the `lesson_resource_clicked` analytics event. */
   lessonSlug: string;
 }
 
+/** Maps each resource category to its corresponding Lucide icon component. */
 const icons: Record<ResourceType, LucideIcon> = {
   code: Code2,
   link: FileText,
@@ -36,6 +47,9 @@ const icons: Record<ResourceType, LucideIcon> = {
 /**
  * The resources grid. A separate card from `components/cards/resource-card.tsx`, which is the
  * search-result composition (type + size footer) and carries data a lesson resource does not have.
+ *
+ * @param props - Lesson resources list and parent lesson slug.
+ * @returns The rendered resources `<section>`, or `null` when no valid HTTPS resources exist.
  */
 export function LessonResources({ resources, lessonSlug }: LessonResourcesProps) {
   // Only https links are rendered — the URL comes from content.

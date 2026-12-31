@@ -10,13 +10,17 @@ import { formatDuration, lessonLabel, pluralize } from "@/lib/format";
 import { lessonHref } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
+/** Non-null course payload returned by `COURSE_BY_SLUG_QUERY`. */
 type Course = NonNullable<COURSE_BY_SLUG_QUERY_RESULT>;
+/** Single embedded module object inside a course. */
 type Module = NonNullable<Course["modules"]>[number];
 
 /** How many modules are listed before the "Show all" toggle takes over. */
 const COLLAPSED_MODULE_COUNT = 6;
 
+/** Props for {@link CourseContent}. */
 interface CourseContentProps {
+  /** Ordered list of course modules with nested lesson summaries. */
   modules: Module[];
   /** Total course runtime in seconds, summed by GROQ. */
   durationSeconds: number | null;
@@ -25,6 +29,9 @@ interface CourseContentProps {
 /**
  * The curriculum accordion. Module and lesson numbers come from array order (AGENTS.md §7), so
  * nothing here reads a stored number.
+ *
+ * @param props - Ordered modules and summed runtime duration.
+ * @returns The rendered course curriculum section.
  */
 export function CourseContent({ modules, durationSeconds }: CourseContentProps) {
   const [openKeys, setOpenKeys] = useState<string[]>([]);
@@ -185,13 +192,24 @@ export function CourseContent({ modules, durationSeconds }: CourseContentProps) 
   );
 }
 
+/** Props for the internal {@link LessonRow} component. */
 interface LessonRowProps {
+  /** Derived lesson label (e.g. `"Lesson 1.1"`). */
   label: string;
+  /** Lesson title from Sanity. */
   title: string | null;
+  /** Lesson duration in seconds, or `null` if unset. */
   duration: number | null;
+  /** Whether the lesson carries the presentational free preview badge. */
   freePreview: boolean | null;
 }
 
+/**
+ * Displays a single lesson line inside an expanded module accordion item.
+ *
+ * @param props - Derived label, title, duration, and preview flag.
+ * @returns Fragment containing the icon, label, title, optional badge, and duration.
+ */
 function LessonRow({ label, title, duration, freePreview }: LessonRowProps) {
   const formatted = formatDuration(duration);
 

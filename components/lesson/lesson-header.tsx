@@ -3,19 +3,31 @@ import { LessonBookmarkButton } from "@/components/lesson/lesson-bookmark-button
 import { Badge } from "@/components/ui/badge";
 import { formatCount, formatDuration, formatLevel } from "@/lib/format";
 
+/** Props for {@link LessonHeader}. */
 interface LessonHeaderProps {
   /** "5.1", derived from curriculum order. */
   label: string | null;
+  /** Lesson display title. */
   title: string | null;
   /** First paragraph of the lesson notes; the schema has no summary field. */
   summary: string | null;
+  /** Video duration in seconds, or `null` if unset. */
   durationSeconds: number | null;
   /** Level is a course-level field, surfaced here as the design shows it. */
   level: string | null;
+  /** Display count of enrolled or viewing learners. */
   studentCount: number | null;
+  /** Slug passed to {@link LessonBookmarkButton} for telemetry. */
   lessonSlug: string;
 }
 
+/**
+ * Renders the top lesson metadata header including badge label, title, bookmark button,
+ * lead summary paragraph, and duration/level/student stats.
+ *
+ * @param props - Lesson metadata fields and bookmark slug.
+ * @returns The rendered `<header>` element.
+ */
 export function LessonHeader({
   label,
   title,

@@ -3,7 +3,12 @@ import { ResultCard } from "@/components/search/result-card";
 import type { SearchResultContext } from "@/lib/analytics/search-result-context";
 import type { LessonSearchResult } from "@/lib/search/types";
 
-/** The label is positional ("5.1"), so the module number is its first segment. */
+/**
+ * The label is positional ("5.1"), so the module number is its first segment.
+ *
+ * @param label - Derived lesson label formatted as `"<module>.<lesson>"`.
+ * @returns The module number segment.
+ */
 function moduleNumber(label: string) {
   return label.split(".")[0];
 }
@@ -11,6 +16,11 @@ function moduleNumber(label: string) {
 /**
  * A lesson matched on its own topic (AGENTS.md §11): key points on the left, the lesson page as the
  * action. No timestamp — nothing here is a moment.
+ *
+ * @param props - Component props.
+ * @param props.result - Grounded lesson search hit returned by `/api/search`.
+ * @param props.context - Search telemetry context describing query, sort, and rank position.
+ * @returns A {@link ResultCard} tailored for a lesson match.
  */
 export function LessonResultCard({
   result,

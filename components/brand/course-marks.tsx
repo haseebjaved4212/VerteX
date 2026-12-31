@@ -1,12 +1,19 @@
 import { cn } from "@/lib/utils";
 
+/** Shared props for square technology brand mark components. */
 interface MarkProps {
   /** Size of the tile in px. */
   size?: number;
+  /** Optional CSS classes merged onto the root element. */
   className?: string;
 }
 
-/** Black tile with the Next.js "N". */
+/**
+ * Black tile with the Next.js "N".
+ *
+ * @param props - Sizing and styling props for the mark.
+ * @returns An accessible inline SVG mark.
+ */
 export function NextjsMark({ size = 72, className }: MarkProps) {
   return (
     <svg
@@ -32,7 +39,12 @@ export function NextjsMark({ size = 72, className }: MarkProps) {
   );
 }
 
-/** The Docker whale, simplified: container stack on a whale body. */
+/**
+ * The Docker whale, simplified: container stack on a whale body.
+ *
+ * @param props - Sizing and styling props for the mark.
+ * @returns An accessible inline SVG mark.
+ */
 export function DockerMark({ size = 72, className }: MarkProps) {
   const box = (x: number, y: number) => (
     <rect key={`${x}-${y}`} x={x} y={y} width="9" height="9" rx="1" fill="#2496ED" />
@@ -70,7 +82,12 @@ export function DockerMark({ size = 72, className }: MarkProps) {
   );
 }
 
-/** Blue tile with the TypeScript wordmark. */
+/**
+ * Blue tile with the TypeScript wordmark.
+ *
+ * @param props - Sizing and styling props for the mark.
+ * @returns An accessible styled badge containing `"TS"`.
+ */
 export function TypeScriptMark({ size = 72, className }: MarkProps) {
   return (
     <span

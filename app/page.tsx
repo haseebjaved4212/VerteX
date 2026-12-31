@@ -12,6 +12,12 @@ import { COURSES_LIST_QUERY } from "@/sanity/lib/queries";
 /** The section is a preview beside "View all courses", so it shows the first row only. */
 const FEATURED_COURSE_COUNT = 3;
 
+/**
+ * Home page Server Component displaying the hero banner, a featured row of courses
+ * fetched from Sanity, and the decorative bottom chart graphic.
+ *
+ * @returns The rendered landing page.
+ */
 export default async function Home() {
   const courses = await sanityFetch({
     query: COURSES_LIST_QUERY,

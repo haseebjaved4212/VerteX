@@ -25,8 +25,11 @@ import { getPostHogClient } from "@/lib/posthog-server";
  * what the model can even see.
  */
 
+/** Forces execution on the Node.js runtime for MCP client and server SDK compatibility. */
 export const runtime = "nodejs";
+/** Disables route caching so every search executes live against Sanity Context MCP. */
 export const dynamic = "force-dynamic";
+/** Maximum execution time in seconds allowed for a single search request. */
 export const maxDuration = 60;
 
 /**
@@ -35,12 +38,28 @@ export const maxDuration = 60;
  */
 const MAX_STEPS = 6;
 
+/** Fallback OpenAI model identifier used when `OPENAI_SEARCH_MODEL` is not set. */
 const DEFAULT_MODEL = "gpt-5";
 
+/**
+ * Builds a standardized JSON error response for the search route.
+ *
+ * @param status - HTTP status code.
+ * @param error - Safe, learner-facing error message.
+ * @returns A JSON `Response` containing the error payload.
+ */
 function errorResponse(status: number, error: string) {
   return Response.json({ error }, { status });
 }
 
+/**
+ * Handles `POST /api/search` requests by validating input, querying the Sanity Context MCP
+ * through the LLM with structured output, grounding hits against Sanity data, and capturing
+ * PostHog search analytics.
+ *
+ * @param request - Incoming Next.js request containing `{ query, sort?, distinctId?, sessionId? }`.
+ * @returns A JSON `Response` with grounded `SearchResponse` results or an error status.
+ */
 export async function POST(request: NextRequest) {
   let body: unknown;
   try {
@@ -140,7 +159,9 @@ export async function POST(request: NextRequest) {
 
 /** The browser's own PostHog ids, so a server event joins the session it came from. */
 interface AnalyticsIdentity {
+  /** PostHog distinct ID reported by the browser for signed-out attribution. */
   distinctId?: string;
+  /** PostHog session ID used to stitch server-side events to the active client session. */
   sessionId?: string;
 }
 
@@ -148,6 +169,9 @@ interface AnalyticsIdentity {
  * Resolves who the event belongs to. A signed-in learner is always their Clerk user id — that is
  * what `PostHogUserIdentifier` calls `identify` with, so the server and browser agree on one person.
  * The client-supplied id is the signed-out fallback and is never trusted beyond attribution.
+ *
+ * @param identity - Optional PostHog distinct and session identifiers from the request body.
+ * @returns Resolved `distinctId`, sign-in flag, and optional `$session_id` property map.
  */
 async function resolveIdentity({ distinctId, sessionId }: AnalyticsIdentity) {
   const { userId } = await auth();
@@ -161,7 +185,14 @@ async function resolveIdentity({ distinctId, sessionId }: AnalyticsIdentity) {
   };
 }
 
-/** "A search performed" is one of the engagement moments §7 asks for. */
+/**
+ * Captures the `search_performed` engagement event in PostHog (§7) and flushes before
+ * the route handler exits.
+ *
+ * @param response - Completed search response returned to the client.
+ * @param identity - Browser-supplied PostHog identity hints for session stitching.
+ * @param durationMs - Total request duration in milliseconds.
+ */
 async function captureSearch(
   response: SearchResponse,
   identity: AnalyticsIdentity,
@@ -195,7 +226,17 @@ async function captureSearch(
   await posthog.flush();
 }
 
-/** A search that never produced results is as much a signal as one that did. */
+/**
+ * Captures the `search_failed` event in PostHog with a coarse failure reason so sensitive
+ * upstream messages are never transmitted.
+ *
+ * @param params - Search query and sort option from the failed request.
+ * @param params.query - Learner's search query string.
+ * @param params.sort - Requested result sort order.
+ * @param reason - Coarse failure category (`"unconfigured"` or `"upstream"`).
+ * @param identity - Browser-supplied PostHog identity hints for session stitching.
+ * @param durationMs - Elapsed request duration in milliseconds before failure.
+ */
 async function captureSearchFailure(
   { query, sort }: { query: string; sort: SearchSort },
   reason: "unconfigured" | "upstream",

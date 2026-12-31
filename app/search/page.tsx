@@ -6,15 +6,30 @@ import { SearchResults } from "@/components/search/search-results";
 import { MAX_QUERY_LENGTH, SORTS, type SearchSort } from "@/lib/search/types";
 import { SEARCH_QUERY_PARAM, SEARCH_SORT_PARAM } from "@/lib/routes";
 
+/** Static metadata for the full search results page. */
 export const metadata: Metadata = {
   title: "Search",
   description: "Search every lesson and video moment on Vertex in plain English.",
 };
 
+/**
+ * Normalizes a URL search parameter value to a single string.
+ *
+ * @param value - Raw query parameter value (single string, array, or undefined).
+ * @returns The first string value, or an empty string if absent.
+ */
 function firstValue(value: string | string[] | undefined) {
   return (Array.isArray(value) ? value[0] : value) ?? "";
 }
 
+/**
+ * Search results page Server Component reading the sanitized query and sort parameters
+ * from the URL and rendering the search form alongside live `SearchResults`.
+ *
+ * @param props - Route props containing `searchParams`.
+ * @param props.searchParams - Promise resolving to URL query parameters.
+ * @returns The rendered search page.
+ */
 export default async function SearchPage({
   searchParams,
 }: {

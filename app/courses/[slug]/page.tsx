@@ -14,6 +14,12 @@ import { coursesHref, lessonHref } from "@/lib/routes";
 import { CACHE_TAGS, sanityFetch } from "@/sanity/lib/fetch";
 import { COURSE_BY_SLUG_QUERY, COURSE_SLUGS_QUERY } from "@/sanity/lib/queries";
 
+/**
+ * Fetches a single course document and its module/lesson hierarchy by slug from Sanity.
+ *
+ * @param slug - URL slug identifying the course.
+ * @returns The matching course record, or `null` if not found.
+ */
 async function getCourse(slug: string) {
   return sanityFetch({
     query: COURSE_BY_SLUG_QUERY,
@@ -22,6 +28,11 @@ async function getCourse(slug: string) {
   });
 }
 
+/**
+ * Generates static route parameters for all published courses with non-null slugs.
+ *
+ * @returns An array of `{ slug }` param objects for Next.js static generation.
+ */
 export async function generateStaticParams() {
   const courses = await sanityFetch({ query: COURSE_SLUGS_QUERY, tags: [CACHE_TAGS.course] });
 
@@ -30,6 +41,13 @@ export async function generateStaticParams() {
     .map((course) => ({ slug: course.slug as string }));
 }
 
+/**
+ * Builds dynamic page metadata from the requested course's title and summary.
+ *
+ * @param props - Route props containing the dynamic `slug` parameter.
+ * @param props.params - Promise resolving to `{ slug }`.
+ * @returns Page metadata, or an empty object when the course does not exist.
+ */
 export async function generateMetadata({
   params,
 }: PageProps<"/courses/[slug]">): Promise<Metadata> {
@@ -44,6 +62,14 @@ export async function generateMetadata({
   };
 }
 
+/**
+ * Course detail page Server Component displaying breadcrumbs, hero overview, learning outcomes,
+ * ordered module curriculum, progress bar, and view tracking. Triggers `notFound()` when missing.
+ *
+ * @param props - Route props containing the dynamic `slug` parameter.
+ * @param props.params - Promise resolving to `{ slug }`.
+ * @returns The rendered course detail page.
+ */
 export default async function CoursePage({ params }: PageProps<"/courses/[slug]">) {
   const { slug } = await params;
   const course = await getCourse(slug);

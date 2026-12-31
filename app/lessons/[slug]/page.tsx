@@ -20,6 +20,12 @@ import { CACHE_TAGS, sanityFetch } from "@/sanity/lib/fetch";
 import { urlFor } from "@/sanity/lib/image";
 import { LESSON_BY_SLUG_QUERY, LESSON_SLUGS_QUERY } from "@/sanity/lib/queries";
 
+/**
+ * Fetches a single lesson document and its reverse-referenced parent course by slug from Sanity.
+ *
+ * @param slug - URL slug identifying the lesson.
+ * @returns The matching lesson record, or `null` if not found.
+ */
 async function getLesson(slug: string) {
   return sanityFetch({
     query: LESSON_BY_SLUG_QUERY,
@@ -28,6 +34,11 @@ async function getLesson(slug: string) {
   });
 }
 
+/**
+ * Generates static route parameters for all published lessons with non-null slugs.
+ *
+ * @returns An array of `{ slug }` param objects for Next.js static generation.
+ */
 export async function generateStaticParams() {
   const lessons = await sanityFetch({ query: LESSON_SLUGS_QUERY, tags: [CACHE_TAGS.lesson] });
 
@@ -36,6 +47,13 @@ export async function generateStaticParams() {
     .map((lesson) => ({ slug: lesson.slug as string }));
 }
 
+/**
+ * Builds dynamic page metadata from the lesson title and a truncated lead paragraph of its notes.
+ *
+ * @param props - Route props containing the dynamic `slug` parameter.
+ * @param props.params - Promise resolving to `{ slug }`.
+ * @returns Page metadata, or an empty object when the lesson does not exist.
+ */
 export async function generateMetadata({
   params,
 }: PageProps<"/lessons/[slug]">): Promise<Metadata> {
@@ -52,7 +70,14 @@ export async function generateMetadata({
   };
 }
 
-/** `?t=765` — the matched second a search result deep-links to (AGENTS.md §7). */
+/**
+ * Parses `?t=765` — the matched second a search result deep-links to (AGENTS.md §7) —
+ * and clamps it within the lesson's duration.
+ *
+ * @param value - Raw query parameter value (single string, array, or undefined).
+ * @param durationSeconds - Lesson video duration in seconds, or `null` if unknown.
+ * @returns Non-negative playback start offset in seconds.
+ */
 function readStartSeconds(value: string | string[] | undefined, durationSeconds: number | null) {
   const raw = Array.isArray(value) ? value[0] : value;
   const parsed = Number.parseInt(raw ?? "", 10);
@@ -61,6 +86,17 @@ function readStartSeconds(value: string | string[] | undefined, durationSeconds:
   return durationSeconds ? Math.min(parsed, durationSeconds) : parsed;
 }
 
+/**
+ * Lesson detail page Server Component displaying the course curriculum sidebar, breadcrumbs,
+ * analytics tracker, lesson header, embedded video player starting at `?t=`, tabbed overview
+ * content (notes, key points, pro tip, resources), and previous/next lesson navigation.
+ * Triggers `notFound()` when the lesson does not exist.
+ *
+ * @param props - Route props containing `params` and `searchParams`.
+ * @param props.params - Promise resolving to `{ slug }`.
+ * @param props.searchParams - Promise resolving to the URL query parameters.
+ * @returns The rendered lesson page.
+ */
 export default async function LessonPage({ params, searchParams }: PageProps<"/lessons/[slug]">) {
   const { slug } = await params;
   const lesson = await getLesson(slug);

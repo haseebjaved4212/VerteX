@@ -12,11 +12,18 @@ import { coursesHref } from "@/lib/routes";
 import { CACHE_TAGS, sanityFetch } from "@/sanity/lib/fetch";
 import { COURSES_LIST_QUERY } from "@/sanity/lib/queries";
 
+/** Static metadata for the full courses catalog page. */
 export const metadata: Metadata = {
   title: "All Courses",
   description: "Every course on Vertex, from first principles to production.",
 };
 
+/**
+ * Courses catalog page Server Component fetching all published courses from Sanity,
+ * firing a `catalog_viewed` analytics event, and rendering either the grid or an empty state.
+ *
+ * @returns The rendered All Courses page.
+ */
 export default async function CoursesPage() {
   const courses = await sanityFetch({
     query: COURSES_LIST_QUERY,

@@ -32,6 +32,7 @@ import { Navbar } from "@/components/nav/navbar";
 import { Pagination } from "@/components/nav/pagination";
 import { cn } from "@/lib/utils";
 
+/** Static metadata for the Vertex design system showcase page. */
 export const metadata: Metadata = {
   title: "Design System · Vertex",
   description:
@@ -40,6 +41,14 @@ export const metadata: Metadata = {
 
 /* ---------------------------------------------------------------- layout */
 
+/**
+ * Surface card wrapper used to group each numbered design system section.
+ *
+ * @param props - Panel properties.
+ * @param props.className - Additional Tailwind classes merged into the container.
+ * @param props.children - Section content.
+ * @returns A styled `<section>` panel.
+ */
 function Panel({ className, children }: { className?: string; children: ReactNode }) {
   return (
     <section
@@ -50,6 +59,14 @@ function Panel({ className, children }: { className?: string; children: ReactNod
   );
 }
 
+/**
+ * Numbered uppercase section heading rendered at the top of a design system panel.
+ *
+ * @param props - Heading properties.
+ * @param props.number - Two-digit section index (e.g., `"01"`).
+ * @param props.title - Display title for the section.
+ * @returns A styled `<h2>` heading element.
+ */
 function PanelTitle({ number, title }: { number: string; title: string }) {
   return (
     <h2 className="mb-6 flex items-center gap-4">
@@ -61,16 +78,31 @@ function PanelTitle({ number, title }: { number: string; title: string }) {
   );
 }
 
+/**
+ * Subheading label for grouping related tokens or specimens inside a panel.
+ *
+ * @param props - Label properties.
+ * @param props.children - Group label text or nodes.
+ * @returns A styled `<p>` element.
+ */
 function GroupLabel({ children }: { children: ReactNode }) {
   return <p className="mb-3 text-body-lg font-semibold text-neutral-900">{children}</p>;
 }
 
+/**
+ * Secondary descriptive caption displayed above component variants or icon sets.
+ *
+ * @param props - Caption properties.
+ * @param props.children - Caption text or nodes.
+ * @returns A muted `<p>` element.
+ */
 function Caption({ children }: { children: ReactNode }) {
   return <p className="mb-3 text-body text-neutral-500">{children}</p>;
 }
 
 /* ------------------------------------------------------------------ data */
 
+/** Primary brand orange palette swatches displayed in section 01. */
 const primaryColors = [
   { name: "Primary 500", hex: "#F97316", className: "bg-primary-500" },
   { name: "Primary 400", hex: "#FB923C", className: "bg-primary-400" },
@@ -79,6 +111,7 @@ const primaryColors = [
   { name: "Primary 100", hex: "#FFEEE5", className: "bg-primary-100" },
 ];
 
+/** Neutral slate and surface palette swatches displayed in section 01. */
 const neutralColors = [
   { name: "Neutral 900", hex: "#0F172A", className: "bg-neutral-900" },
   { name: "Neutral 700", hex: "#334155", className: "bg-neutral-700" },
@@ -90,6 +123,7 @@ const neutralColors = [
   { name: "White", hex: "#FFFFFF", className: "bg-surface border border-neutral-200" },
 ];
 
+/** Typography hierarchy specification rows rendered in section 03. */
 const typeScale = [
   { style: "Display 1", font: "Playfair Display", size: "48 / 56", weight: "Bold", use: "Page titles" },
   { style: "Display 2", font: "Playfair Display", size: "36 / 44", weight: "Bold", use: "Section titles" },
@@ -101,8 +135,10 @@ const typeScale = [
   { style: "Small", font: "Inter", size: "12 / 16", weight: "Regular", use: "Captions, meta" },
 ];
 
+/** Spacing scale pixel increments based on a 4px unit for section 04. */
 const spacingScale = [4, 8, 12, 16, 24, 32, 40, 48, 64];
 
+/** Border radius tokens showcased in section 05. */
 const radii = [
   { label: "4px", name: "(xs)", className: "rounded-xs" },
   { label: "8px", name: "(sm)", className: "rounded-sm" },
@@ -112,6 +148,7 @@ const radii = [
   { label: "Full", name: "(circle)", className: "rounded-full" },
 ];
 
+/** Elevation shadow tokens showcased in section 05. */
 const shadows = [
   { name: "Sm", value: "0 1px 2px 0 rgba(15, 23, 42, 0.05)", className: "shadow-sm" },
   { name: "Md", value: "0 4px 12px -2px rgba(15, 23, 42, 0.08)", className: "shadow-md" },
@@ -119,6 +156,7 @@ const shadows = [
   { name: "Xl", value: "0 20px 40px -8px rgba(15, 23, 42, 0.12)", className: "shadow-xl" },
 ];
 
+/** Representative Lucide icons shown in outline and filled styles in section 06. */
 const icons = [
   { Icon: Bell, fillable: true },
   { Icon: Search, fillable: true },
@@ -131,6 +169,7 @@ const icons = [
   { Icon: ChevronRight, fillable: false },
 ];
 
+/** Core Vertex design principles displayed in section 14. */
 const principles = [
   { Icon: Eye, title: "Clarity First", copy: "Every element should communicate clearly." },
   {
@@ -146,6 +185,7 @@ const principles = [
   },
 ];
 
+/** Interactive state rows rendered in the button matrix in section 07. */
 const buttonRows = [
   { state: "Default", hovered: false, disabled: false },
   { state: "Hover", hovered: true, disabled: false },
@@ -154,6 +194,12 @@ const buttonRows = [
 
 /* ------------------------------------------------------------------ page */
 
+/**
+ * Design system reference page showcasing Vertex color tokens, typography, spacing,
+ * elevation, icons, UI primitives, cards, navigation patterns, and design principles.
+ *
+ * @returns The rendered design system documentation page.
+ */
 export default function DesignSystemPage() {
   return (
     <main className="mx-auto w-full max-w-[1440px] px-4 py-10 sm:px-6 lg:px-8">

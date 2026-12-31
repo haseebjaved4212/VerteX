@@ -1,7 +1,7 @@
 <div align="center">
   <br />
     <a href="https://youtu.be/8DfvwZ812dM" target="_blank">
-      <img src="public/readme/readme-hero.webp" alt="Project Banner">
+      <img src="public/readme/vertex-banner.jpg" alt="Vertex — AI-Powered Learning Platform Banner">
     </a>
   <br />
 

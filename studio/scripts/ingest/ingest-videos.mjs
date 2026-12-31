@@ -42,7 +42,14 @@ const PROVIDERS = {
   bunny: null,
 }
 
+/** Promisified `child_process.execFile` helper for invoking the Sanity CLI. */
 const execFileAsync = promisify(execFile)
+/**
+ * Delays execution for the specified number of milliseconds.
+ *
+ * @param {number} ms - Pause duration in milliseconds.
+ * @returns {Promise<void>} Resolves after the timeout elapses.
+ */
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
 const args = process.argv.slice(2)
@@ -61,8 +68,20 @@ if (limit !== null && (!Number.isInteger(limit) || limit < 1)) {
 
 mkdirSync(CACHE_DIR, {recursive: true})
 
+/**
+ * Builds the cache file path for a video document ID.
+ *
+ * @param {string} documentId - Deterministic Sanity video document `_id`.
+ * @returns {string} Absolute path to the cached JSON file.
+ */
 const cachePath = (documentId) => join(CACHE_DIR, `${documentId}.json`)
 
+/**
+ * Reads and parses a cached video ingestion result if present and valid JSON.
+ *
+ * @param {string} documentId - Deterministic Sanity video document `_id`.
+ * @returns {object|null} Cached payload, or `null` when missing or unreadable.
+ */
 function readCache(documentId) {
   const path = cachePath(documentId)
   if (!existsSync(path)) return null
@@ -75,7 +94,11 @@ function readCache(documentId) {
 
 /* ------------------------------------------------------------ the sources */
 
-/** Every distinct video URL a lesson points at, straight from the dataset. */
+/**
+ * Every distinct video URL a lesson points at, straight from the dataset.
+ *
+ * @returns {Promise<string[]>} Unique published lesson `videoUrl` values.
+ */
 async function lessonVideoUrls() {
   const query = '*[_type == "lesson" && defined(videoUrl) && !(_id in path("drafts.**"))].videoUrl'
   const {stdout} = await execFileAsync(
@@ -87,6 +110,13 @@ async function lessonVideoUrls() {
   return [...new Set(Array.isArray(urls) ? urls : [])]
 }
 
+/**
+ * Fetches transcript cues and optional chapters for a single parsed video via its provider adapter.
+ *
+ * @param {{provider: string, id: string}} video - Parsed provider identifier.
+ * @returns {Promise<{chapters: Array<{startSeconds: number, label: string}>, chunks: Array<{startSeconds: number, text: string}>}>} Ingested chapters and transcript chunks.
+ * @throws {Error} When no adapter exists for the provider or chunking produces no output.
+ */
 async function ingest({provider, id}) {
   const adapter = PROVIDERS[provider]
   if (!adapter) throw new Error(`no ingestion adapter for ${provider}`)

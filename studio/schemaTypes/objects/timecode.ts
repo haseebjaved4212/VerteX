@@ -1,4 +1,9 @@
-/** `mm:ss`, or `h:mm:ss` past the hour. Preview-only formatting for the video documents. */
+/**
+ * Formats seconds as `mm:ss`, or `h:mm:ss` past the hour. Preview-only formatting for video documents.
+ *
+ * @param seconds - Raw numeric timestamp in seconds (non-finite or non-numeric values default to `0`).
+ * @returns Formatted timecode string.
+ */
 export function timecode(seconds: unknown) {
   const total = typeof seconds === 'number' && Number.isFinite(seconds) ? Math.max(0, Math.floor(seconds)) : 0
   const hours = Math.floor(total / 3600)

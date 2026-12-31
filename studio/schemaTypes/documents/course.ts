@@ -1,6 +1,7 @@
 import {BookIcon} from '@sanity/icons/Book'
 import {defineArrayMember, defineField, defineType} from 'sanity'
 
+/** Sanity document schema representing a course with overview, marketing, and ordered curriculum modules. */
 export const course = defineType({
   name: 'course',
   title: 'Course',

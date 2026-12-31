@@ -1,6 +1,7 @@
 import {TagIcon} from '@sanity/icons/Tag'
 import {defineField, defineType} from 'sanity'
 
+/** Sanity document schema representing a course catalog category. */
 export const category = defineType({
   name: 'category',
   title: 'Category',

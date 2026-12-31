@@ -15,6 +15,7 @@ const SUPPORTED_VIDEO_HOSTS = [
   'video.bunnycdn.com',
 ]
 
+/** Sanity document schema representing an individual lesson with video metadata, notes, key points, and resources. */
 export const lesson = defineType({
   name: 'lesson',
   title: 'Lesson',

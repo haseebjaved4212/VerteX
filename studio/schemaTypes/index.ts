@@ -12,6 +12,7 @@ import {resource} from './objects/resource'
 import {videoChapter} from './objects/videoChapter'
 import {videoChunk} from './objects/videoChunk'
 
+/** Complete Sanity schema registry exporting all document and object type definitions. */
 export const schema: {types: SchemaTypeDefinition[]} = {
   types: [
     // Documents

@@ -7,9 +7,15 @@
  * schema's allowlist.
  */
 
+/** Strict allowlist regex for provider video and library IDs. */
 const ID_PATTERN = /^[\w-]+$/
 
-/** Returns `{provider, id}` or null when the URL is not a supported provider URL. */
+/**
+ * Returns `{provider, id}` or `null` when the URL is not a supported provider URL.
+ *
+ * @param {string|null|undefined} url - Raw lesson `videoUrl` value.
+ * @returns {{provider: 'youtube'|'vimeo'|'bunny', id: string}|null} Parsed provider descriptor or `null`.
+ */
 export function parseVideoUrl(url) {
   if (!url) return null
 
@@ -54,6 +60,9 @@ export function parseVideoUrl(url) {
 /**
  * The document id for a parsed video. Sanity ids accept only `[A-Za-z0-9._-]`, so anything else —
  * the slash inside a Bunny id, for one — is stripped (AGENTS.md §9).
+ *
+ * @param {{provider: string, id: string}} video - Parsed provider descriptor.
+ * @returns {string} Deterministic Sanity `_id` prefixed with `video.`.
  */
 export function videoDocumentId({provider, id}) {
   return `video.${provider}-${id.replace(/[^A-Za-z0-9_-]+/g, '-')}`

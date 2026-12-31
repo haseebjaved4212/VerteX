@@ -34,9 +34,20 @@ const THROTTLE_MS = 1200
 
 const force = process.argv.includes('--force')
 
+/**
+ * Delays execution for the specified number of milliseconds.
+ *
+ * @param {number} ms - Pause duration in milliseconds.
+ * @returns {Promise<void>} Resolves after the timeout elapses.
+ */
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
-/** "12:34" or "1:02:03" -> seconds. Returns null for anything else (live badges, etc). */
+/**
+ * Parses `"12:34"` or `"1:02:03"` into seconds. Returns `null` for anything else (live badges, etc.).
+ *
+ * @param {unknown} text - Raw duration label scraped from YouTube search results.
+ * @returns {number|null} Duration in seconds, or `null` when unparseable.
+ */
 function parseDuration(text) {
   if (typeof text !== 'string') return null
   const parts = text.trim().split(':').map(Number)
@@ -46,7 +57,12 @@ function parseDuration(text) {
   return null
 }
 
-/** Walks the search-results blob and pulls out every {videoId, title, duration} it can find. */
+/**
+ * Walks the search-results blob and pulls out every `{id, title, duration}` candidate it can find.
+ *
+ * @param {string} html - Raw YouTube search results page HTML.
+ * @returns {Array<{id: string, title: string, duration: number}>} Deduplicated video candidates.
+ */
 function extractCandidates(html) {
   const match = html.match(/var ytInitialData = (\{.*?\});<\/script>/s)
   if (!match) return []
@@ -82,6 +98,13 @@ function extractCandidates(html) {
   return [...found.values()]
 }
 
+/**
+ * Fetches YouTube search results HTML for a query phrase and extracts video candidates.
+ *
+ * @param {string} phrase - Search phrase authored for the lesson in `content.mjs`.
+ * @returns {Promise<Array<{id: string, title: string, duration: number}>>} Extracted video candidates.
+ * @throws {Error} When the search request fails with a non-OK status.
+ */
 async function search(phrase) {
   const url = `https://www.youtube.com/results?search_query=${encodeURIComponent(phrase)}`
   const response = await fetch(url, {headers: {'user-agent': USER_AGENT, 'accept-language': 'en-US,en'}})
@@ -89,7 +112,12 @@ async function search(phrase) {
   return extractCandidates(await response.text())
 }
 
-/** The video must genuinely exist and be embeddable, or it is not a candidate. */
+/**
+ * The video must genuinely exist and be embeddable, or it is not a candidate.
+ *
+ * @param {string} id - YouTube video ID to check via oEmbed.
+ * @returns {Promise<object|null>} oEmbed metadata object when valid and embeddable, otherwise `null`.
+ */
 async function verify(id) {
   const url = `https://www.youtube.com/oembed?url=${encodeURIComponent(
     `https://www.youtube.com/watch?v=${id}`,

@@ -5,6 +5,12 @@ import {TagIcon} from '@sanity/icons/Tag'
 import {UserIcon} from '@sanity/icons/User'
 import type {StructureResolver} from 'sanity/structure'
 
+/**
+ * Custom Sanity Studio Desk structure grouping content documents and read-only video intelligence.
+ *
+ * @param S - Sanity `StructureBuilder` instance provided by the Structure tool.
+ * @returns The configured root sidebar list.
+ */
 export const structure: StructureResolver = (S) =>
   S.list()
     .title('Content')

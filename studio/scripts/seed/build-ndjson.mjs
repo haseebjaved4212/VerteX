@@ -39,8 +39,15 @@ const check = (condition, message) => {
 
 /* ---------------------------------------------------------------- helpers */
 
+/** Maximum character length for deterministic Sanity array `_key` values. */
 const KEY_MAX_LENGTH = 60
 
+/**
+ * Converts text into a lowercase URL- and key-safe hyphenated slug.
+ *
+ * @param {unknown} value - Input string or value to slugify.
+ * @returns {string} Normalized alphanumeric slug.
+ */
 const slugify = (value) =>
   String(value)
     .toLowerCase()
@@ -53,6 +60,9 @@ const slugify = (value) =>
  * Over-long keys keep a digest of the full input instead of a bare truncation — the distinguishing
  * part of these keys is the tail (`-point-0`, `-h2`), so plain truncation collided every block
  * inside a lesson with a long slug.
+ *
+ * @param {...string} parts - Key segments joined after slugifying.
+ * @returns {string} Deterministic Sanity `_key` bounded to `KEY_MAX_LENGTH`.
  */
 const keyOf = (...parts) => {
   const full = parts.map(slugify).filter(Boolean).join('-')
@@ -62,7 +72,14 @@ const keyOf = (...parts) => {
   return `${full.slice(0, KEY_MAX_LENGTH - digest.length - 1).replace(/-$/, '')}-${digest}`
 }
 
-/** A Portable Text paragraph or heading. */
+/**
+ * Builds a Portable Text paragraph or heading block.
+ *
+ * @param {string} text - Block text content.
+ * @param {string} [style='normal'] - Portable Text block style (e.g. `'normal'`, `'h2'`).
+ * @param {string} keyBase - Base string used to derive a deterministic `_key`.
+ * @returns {object} Sanity Portable Text block object.
+ */
 const block = (text, style = 'normal', keyBase) => ({
   _type: 'block',
   _key: keyOf(keyBase),
@@ -71,7 +88,13 @@ const block = (text, style = 'normal', keyBase) => ({
   children: [{_type: 'span', _key: keyOf(keyBase, 'span'), text, marks: []}],
 })
 
-/** A bulleted list item. */
+/**
+ * Builds a single level-1 bulleted Portable Text list item block.
+ *
+ * @param {string} text - Bullet item text.
+ * @param {string} keyBase - Base string used to derive a deterministic `_key`.
+ * @returns {object} Sanity Portable Text bullet list item object.
+ */
 const bullet = (text, keyBase) => ({
   ...block(text, 'normal', keyBase),
   listItem: 'bullet',
@@ -81,11 +104,18 @@ const bullet = (text, keyBase) => ({
 /**
  * Image fields use `_sanityAsset`, which tells the import CLI to download the URL and upload it
  * as a real Sanity asset. Nothing hotlinks at runtime.
+ *
+ * @param {string} url - Source image URL for Sanity CLI asset upload.
+ * @param {string} alt - Accessible alternative text stored on the image object.
+ * @returns {{_type: 'image', _sanityAsset: string, alt: string}} Import-ready Sanity image field.
  */
 const image = (url, alt) => ({_type: 'image', _sanityAsset: `image@${url}`, alt})
 
+/** Builds a seeded placeholder cover image URL for a course. */
 const coverImageUrl = (slug) => `https://picsum.photos/seed/vertex-${slug}/1600/900`
+/** Builds the YouTube HQ thumbnail URL for a video ID. */
 const posterUrl = (videoId) => `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`
+/** Builds a synthetic instructor portrait URL. */
 const portraitUrl = ({gender, id}) => `https://randomuser.me/api/portraits/${gender}/${id}.jpg`
 
 /* ------------------------------------------------------------- documents */

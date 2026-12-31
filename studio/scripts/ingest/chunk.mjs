@@ -7,12 +7,20 @@
  * video, which is what a search result seeks to.
  */
 
+/** Maximum duration span (seconds) merged into a single transcript chunk. */
 const MAX_CHUNK_SECONDS = 45
+/** Maximum character length merged into a single transcript chunk. */
 const MAX_CHUNK_CHARS = 350
 
+/** Named and numeric HTML entity lookup table used during caption cleanup. */
 const ENTITIES = {amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", '#39': "'", nbsp: ' '}
 
-/** YouTube double-encodes some of these, so decode until it stops changing. */
+/**
+ * YouTube double-encodes some of these, so decode until it stops changing.
+ *
+ * @param {unknown} value - Raw caption text that may contain HTML entities.
+ * @returns {string} Decoded text string.
+ */
 export function decodeEntities(value) {
   let text = String(value ?? '')
   for (let pass = 0; pass < 3; pass += 1) {
@@ -27,6 +35,12 @@ export function decodeEntities(value) {
   return text
 }
 
+/**
+ * Decodes HTML entities, strips inline markup tags, and collapses whitespace in a caption cue.
+ *
+ * @param {unknown} value - Raw cue text.
+ * @returns {string} Normalized plain text suitable for chunking and search indexing.
+ */
 export function cleanCueText(value) {
   return decodeEntities(value)
     // Caption files carry position and sound tags that are noise to a text match.
@@ -36,8 +50,10 @@ export function cleanCueText(value) {
 }
 
 /**
- * @param {Array<{start: number, text: string}>} cues sorted by start, seconds
- * @returns {Array<{startSeconds: number, text: string}>}
+ * Merges consecutive caption cues into timestamped chunks bounded by duration and character limits.
+ *
+ * @param {Array<{start: number, text: string}>} cues - Caption cues sorted ascending by `start` seconds.
+ * @returns {Array<{startSeconds: number, text: string}>} Merged transcript chunks with strictly ascending timestamps.
  */
 export function chunkCues(cues) {
   const chunks = []

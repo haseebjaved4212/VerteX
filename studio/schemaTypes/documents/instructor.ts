@@ -1,6 +1,7 @@
 import {UserIcon} from '@sanity/icons/User'
 import {defineArrayMember, defineField, defineType} from 'sanity'
 
+/** Sanity document schema representing a course instructor profile. */
 export const instructor = defineType({
   name: 'instructor',
   title: 'Instructor',

@@ -2,6 +2,7 @@ import {defineCliConfig} from 'sanity/cli'
 
 import {dataset, projectId} from './env'
 
+/** Sanity CLI configuration defining API coordinates, deployment app ID, and TypeGen paths. */
 export default defineCliConfig({
   api: {projectId, dataset},
   // Pinned so `sanity deploy` never prompts for the application id. The Sanity Context MCP only

@@ -14,12 +14,14 @@
  * the runner will report the affected videos as failures rather than writing empty documents.
  */
 
+/** Desktop browser User-Agent used when requesting the YouTube watch page HTML. */
 const WATCH_USER_AGENT =
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
 
 /** The long-public InnerTube web key. Not a secret and not tied to this project. */
 const INNERTUBE_KEY = 'AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8'
 
+/** iOS YouTube client header and InnerTube request context used to fetch playable caption tracks. */
 const IOS_CLIENT = {
   userAgent: 'com.google.ios.youtube/20.10.4 (iPhone16,2; U; CPU iOS 18_3_2 like Mac OS X)',
   context: {
@@ -33,6 +35,15 @@ const IOS_CLIENT = {
   },
 }
 
+/**
+ * Fetches a URL as text with a custom User-Agent and English language preference.
+ *
+ * @param {string} url - Target HTTP(S) URL.
+ * @param {string} userAgent - `User-Agent` header value to send.
+ * @param {RequestInit} [init] - Optional `fetch` request overrides.
+ * @returns {Promise<string>} Response body text.
+ * @throws {Error} When the response status is not OK.
+ */
 async function fetchText(url, userAgent, init) {
   const response = await fetch(url, {
     ...init,
@@ -44,6 +55,13 @@ async function fetchText(url, userAgent, init) {
 
 /* -------------------------------------------------------------- transcript */
 
+/**
+ * Calls YouTube's InnerTube player endpoint with the iOS client context.
+ *
+ * @param {string} videoId - YouTube video ID.
+ * @returns {Promise<object>} Parsed InnerTube player JSON response.
+ * @throws {Error} When the video is marked unplayable.
+ */
 async function playerResponse(videoId) {
   const body = await fetchText(
     `https://www.youtube.com/youtubei/v1/player?key=${INNERTUBE_KEY}`,
@@ -63,13 +81,24 @@ async function playerResponse(videoId) {
   return data
 }
 
-/** English captions win; a human-authored track beats the auto-generated one. */
+/**
+ * English captions win; a human-authored track beats the auto-generated one.
+ *
+ * @param {Array<{languageCode?: string, kind?: string, baseUrl: string}>} tracks - Available caption tracks.
+ * @returns {{languageCode?: string, kind?: string, baseUrl: string}} Highest-scoring track.
+ */
 function pickTrack(tracks) {
   const score = (track) =>
     (track.languageCode?.startsWith('en') ? 2 : 0) + (track.kind === 'asr' ? 0 : 1)
   return [...tracks].sort((a, b) => score(b) - score(a))[0]
 }
 
+/**
+ * Parses a YouTube `fmt=json3` caption payload into timestamped cues.
+ *
+ * @param {string} body - Raw JSON3 response text.
+ * @returns {Array<{start: number, text: string}>} Unsorted caption cues in seconds.
+ */
 function parseJson3(body) {
   const data = JSON.parse(body)
   return (data.events ?? [])
@@ -80,6 +109,12 @@ function parseJson3(body) {
     }))
 }
 
+/**
+ * Parses legacy YouTube timed-text XML captions into timestamped cues.
+ *
+ * @param {string} body - Raw XML caption body.
+ * @returns {Array<{start: number, text: string}>} Unsorted caption cues in seconds.
+ */
 function parseTimedTextXml(body) {
   const cues = []
   const pattern = /<text[^>]*\bstart="([\d.]+)"[^>]*>([\s\S]*?)<\/text>/g
@@ -90,7 +125,13 @@ function parseTimedTextXml(body) {
   return cues
 }
 
-/** @returns {Promise<{cues: Array<{start: number, text: string}>, durationSeconds: number|null}>} */
+/**
+ * Fetches and parses caption cues and video duration for a YouTube video.
+ *
+ * @param {string} videoId - YouTube video ID.
+ * @returns {Promise<{cues: Array<{start: number, text: string}>, durationSeconds: number|null}>} Sorted transcript cues and duration.
+ * @throws {Error} When no caption track is available or parsing yields no cues.
+ */
 export async function fetchTranscript(videoId) {
   const player = await playerResponse(videoId)
 
@@ -114,6 +155,12 @@ export async function fetchTranscript(videoId) {
 
 /* ---------------------------------------------------------------- chapters */
 
+/**
+ * Extracts and parses the embedded `ytInitialData` JSON object from a YouTube watch page.
+ *
+ * @param {string} html - Raw watch page HTML.
+ * @returns {object|null} Parsed initial data blob, or `null` when absent or malformed.
+ */
 function initialData(html) {
   const match = html.match(/var ytInitialData = (\{.*?\});<\/script>/s)
   if (!match) return null
@@ -124,7 +171,13 @@ function initialData(html) {
   }
 }
 
-/** Walks the blob for both chapter renderers and returns every `{startSeconds, label}` it finds. */
+/**
+ * Walks the blob for both chapter renderers and returns every `{startSeconds, label}` it finds.
+ *
+ * @param {unknown} node - Current JSON value being traversed.
+ * @param {Array<{startSeconds: number, label: string}>} [found] - Accumulator for discovered chapters.
+ * @returns {Array<{startSeconds: number, label: string}>} All discovered chapter markers (possibly duplicated).
+ */
 function collectChapters(node, found = []) {
   if (Array.isArray(node)) {
     node.forEach((item) => collectChapters(item, found))
@@ -145,7 +198,13 @@ function collectChapters(node, found = []) {
   return found
 }
 
-/** Chapters are optional — a video without published markers returns an empty array, not an error. */
+/**
+ * Chapters are optional — a video without published markers returns an empty array, not an error.
+ *
+ * @param {string} videoId - YouTube video ID.
+ * @param {number|null} durationSeconds - Optional video runtime used to filter out-of-range markers.
+ * @returns {Promise<Array<{startSeconds: number, label: string}>>} Deduplicated chapters sorted ascending.
+ */
 export async function fetchChapters(videoId, durationSeconds) {
   const html = await fetchText(
     `https://www.youtube.com/watch?v=${videoId}&hl=en`,

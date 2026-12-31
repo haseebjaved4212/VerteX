@@ -6,6 +6,7 @@ import {apiVersion, dataset, projectId} from './env'
 import {schema} from './schemaTypes'
 import {structure} from './structure'
 
+/** Primary Sanity Studio workspace configuration registering schemas, structure, and Vision tool. */
 export default defineConfig({
   name: 'vertex',
   title: 'Vertex',

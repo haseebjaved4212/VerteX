@@ -34,11 +34,24 @@ if (!files.length) {
   process.exit(1)
 }
 
+/** Validation errors accumulated before writing the output NDJSON file. */
 const problems = []
+/**
+ * Records a validation error message when `condition` is falsy.
+ *
+ * @param {boolean} condition - Invariant that must hold.
+ * @param {string} message - Error description recorded when validation fails.
+ */
 const check = (condition, message) => {
   if (!condition) problems.push(message)
 }
 
+/**
+ * Checks whether a value is a non-negative integer timestamp in seconds.
+ *
+ * @param {unknown} value - Candidate value to check.
+ * @returns {boolean} `true` when `value` is an integer `>= 0`.
+ */
 const isNonNegativeInteger = (value) => Number.isInteger(value) && value >= 0
 
 const documents = []

@@ -11,6 +11,7 @@ import { defineQuery } from "next-sanity";
  * - module and lesson numbering is derived from array order by the caller, never stored
  */
 
+/** Shared GROQ projection fields used across course cards and detail queries. */
 const COURSE_CARD_FIELDS = /* groq */ `
   _id,
   title,

@@ -9,6 +9,14 @@ export const readToken = assertValue(
   "Missing environment variable: SANITY_API_READ_TOKEN",
 );
 
+/**
+ * Ensures a required environment variable is defined, throwing otherwise.
+ *
+ * @param v - Optional value to validate.
+ * @param errorMessage - Error message thrown when `v` is `undefined`.
+ * @returns The narrowed, defined value.
+ * @throws {Error} When `v` is `undefined`.
+ */
 function assertValue<T>(v: T | undefined, errorMessage: string): T {
   if (v === undefined) {
     throw new Error(errorMessage);

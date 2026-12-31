@@ -11,7 +11,9 @@ import { z } from "zod";
  *    duration, or timestamp).
  */
 
+/** Supported sort orders accepted by `/api/search` and the search page UI. */
 export const SORTS = ["relevance", "newest", "duration"] as const;
+/** Union type of allowed search result sort modes. */
 export type SearchSort = (typeof SORTS)[number];
 
 /** Long queries are a cost and prompt-injection surface, not a feature. */
@@ -26,6 +28,7 @@ export const MAX_RESULTS = 100;
  */
 const MAX_ANALYTICS_ID_LENGTH = 200;
 
+/** Zod schema validating the JSON body accepted by `POST /api/search`. */
 export const SearchRequestSchema = z.object({
   query: z.string().trim().min(1).max(MAX_QUERY_LENGTH),
   sort: z.enum(SORTS).default("relevance"),
@@ -41,6 +44,7 @@ export const SearchRequestSchema = z.object({
   sessionId: z.string().trim().min(1).max(MAX_ANALYTICS_ID_LENGTH).optional(),
 });
 
+/** Parsed request payload type for `POST /api/search`. */
 export type SearchRequest = z.infer<typeof SearchRequestSchema>;
 
 /**
@@ -48,6 +52,7 @@ export type SearchRequest = z.infer<typeof SearchRequestSchema>;
  * on its own topic (§11). Both resolve to the same lesson document.
  */
 export const RESULT_KINDS = ["video", "lesson"] as const;
+/** Union type identifying whether a hit represents a video moment or a lesson topic. */
 export type SearchResultKind = (typeof RESULT_KINDS)[number];
 
 /**
@@ -70,16 +75,20 @@ export const ModelHitSchema = z.object({
   momentLabel: z.string().nullable(),
 });
 
+/** Inferred type of a single ungrounded hit returned by the LLM. */
 export type ModelHit = z.infer<typeof ModelHitSchema>;
 
+/** Zod schema for the complete structured response object produced by the LLM. */
 export const ModelAnswerSchema = z.object({
   /** One or two sentences of markdown. Rendered with react-markdown when the UI lands. */
   reply: z.string(),
   hits: z.array(ModelHitSchema),
 });
 
+/** Inferred type of the structured answer returned by the LLM. */
 export type ModelAnswer = z.infer<typeof ModelAnswerSchema>;
 
+/** Shared grounded fields present on both video and lesson search result cards. */
 const SearchResultBaseSchema = z.object({
   kind: z.enum(RESULT_KINDS),
   lessonId: z.string(),
@@ -105,6 +114,7 @@ const SearchResultBaseSchema = z.object({
   rank: z.number().int(),
 });
 
+/** Zod schema for a grounded video-moment search result with a timestamped deep link. */
 export const VideoSearchResultSchema = SearchResultBaseSchema.extend({
   kind: z.literal("video"),
   startSeconds: z.number().int().min(0),
@@ -112,19 +122,25 @@ export const VideoSearchResultSchema = SearchResultBaseSchema.extend({
   momentLabel: z.string().nullable(),
 });
 
+/** Zod schema for a grounded lesson-topic search result without a timestamp. */
 export const LessonSearchResultSchema = SearchResultBaseSchema.extend({
   kind: z.literal("lesson"),
 });
 
+/** Discriminated union schema covering both video and lesson grounded search results. */
 export const SearchResultSchema = z.discriminatedUnion("kind", [
   VideoSearchResultSchema,
   LessonSearchResultSchema,
 ]);
 
+/** Grounded search result card (either video moment or lesson topic). */
 export type SearchResult = z.infer<typeof SearchResultSchema>;
+/** Grounded video-moment search result card. */
 export type VideoSearchResult = z.infer<typeof VideoSearchResultSchema>;
+/** Grounded lesson-topic search result card. */
 export type LessonSearchResult = z.infer<typeof LessonSearchResultSchema>;
 
+/** Zod schema for the JSON response returned by `POST /api/search`. */
 export const SearchResponseSchema = z.object({
   query: z.string(),
   sort: z.enum(SORTS),
@@ -136,4 +152,5 @@ export const SearchResponseSchema = z.object({
   results: z.array(SearchResultSchema),
 });
 
+/** Full typed response payload returned by `POST /api/search`. */
 export type SearchResponse = z.infer<typeof SearchResponseSchema>;

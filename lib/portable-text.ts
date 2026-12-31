@@ -1,8 +1,14 @@
 import type { BlockContent } from "@/sanity.types";
 
+/** Single node inside a Sanity Portable Text `BlockContent` array. */
 type Block = BlockContent[number];
 
-/** The plain text of a Portable Text block, ignoring marks and non-span children. */
+/**
+ * The plain text of a Portable Text block, ignoring marks and non-span children.
+ *
+ * @param block - Portable Text block node to flatten.
+ * @returns Trimmed plain-text string extracted from the block spans.
+ */
 function blockText(block: Extract<Block, { _type: "block" }>) {
   return (block.children ?? [])
     .map((child) => (typeof child.text === "string" ? child.text : ""))
@@ -13,6 +19,9 @@ function blockText(block: Extract<Block, { _type: "block" }>) {
 /**
  * The first body paragraph of a Portable Text field, used where a document has no summary field of
  * its own. Returns null when there is no prose to show.
+ *
+ * @param blocks - Portable Text block array to inspect.
+ * @returns Text of the first non-empty normal paragraph, or `null` if none exists.
  */
 export function firstParagraph(blocks: BlockContent | null | undefined) {
   if (!blocks) return null;
@@ -29,6 +38,9 @@ export function firstParagraph(blocks: BlockContent | null | undefined) {
 /**
  * Splits the lead paragraph off a Portable Text field: the lesson page shows it as the summary
  * under the title, so the body must not repeat it.
+ *
+ * @param blocks - Portable Text block array to split.
+ * @returns Object containing the extracted `lead` string and remaining `rest` blocks (or `null`).
  */
 export function splitLeadParagraph(blocks: BlockContent | null | undefined) {
   const lead = firstParagraph(blocks);
@@ -46,7 +58,13 @@ export function splitLeadParagraph(blocks: BlockContent | null | undefined) {
   return { lead, rest: rest.length > 0 ? rest : null };
 }
 
-/** Truncates to a whole word, for metadata descriptions. */
+/**
+ * Truncates to a whole word, for metadata descriptions.
+ *
+ * @param text - Input text to shorten.
+ * @param maxLength - Maximum character length before truncation.
+ * @returns Original text when within limit, otherwise word-clipped text ending with `"…"`.
+ */
 export function truncate(text: string, maxLength: number) {
   if (text.length <= maxLength) return text;
   const clipped = text.slice(0, maxLength);

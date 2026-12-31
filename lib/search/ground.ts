@@ -13,6 +13,10 @@ import { MAX_RESULTS, type ModelHit, type SearchResult, type SearchSort } from "
  * read out of a real chapter or transcript chunk. Everything a card displays is read back from
  * Sanity here, so a hallucinated title or duration cannot reach the response (AGENTS.md §7). A hit
  * naming a lesson that does not resolve is dropped.
+ *
+ * @param hits - Raw structured hits authored by the search LLM.
+ * @param sort - Requested deterministic sort order.
+ * @returns Deduplicated, grounded, and sorted search result cards.
  */
 export async function groundHits(hits: ModelHit[], sort: SearchSort): Promise<SearchResult[]> {
   const ranked = [...hits].sort((a, b) => a.rank - b.rank).slice(0, MAX_RESULTS);
@@ -90,11 +94,17 @@ export async function groundHits(hits: ModelHit[], sort: SearchSort): Promise<Se
   return sortResults(results, lessonsById, sort);
 }
 
+/** Minimal lookup map providing lesson creation timestamps for `"newest"` sorting. */
 type LessonsById = Map<string, { _createdAt: string }>;
 
 /**
  * Sorting happens here rather than in the model: it is deterministic, and re-sorting never costs
  * another LLM call. `relevance` is the model's own ranking (§11's default).
+ *
+ * @param results - Grounded search result cards to sort in place.
+ * @param lessons - Lookup map of lesson documents keyed by `_id`.
+ * @param sort - Sort mode (`"relevance"`, `"duration"`, or `"newest"`).
+ * @returns The sorted array of search results.
  */
 function sortResults(results: SearchResult[], lessons: LessonsById, sort: SearchSort) {
   if (sort === "relevance") return results.sort((a, b) => a.rank - b.rank);

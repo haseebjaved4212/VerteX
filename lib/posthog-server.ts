@@ -1,7 +1,14 @@
 import { PostHog } from "posthog-node";
 
+/** Module-scoped singleton PostHog server client, lazily initialized on first use. */
 let posthogClient: PostHog | null = null;
 
+/**
+ * Returns the singleton server-side `PostHog` client configured for immediate flushing
+ * (`flushAt: 1`, `flushInterval: 0`), or `null` when required environment variables are missing.
+ *
+ * @returns The initialized `PostHog` client instance, or `null` if unconfigured.
+ */
 export function getPostHogClient(): PostHog | null {
   const token = process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN;
   const host = process.env.NEXT_PUBLIC_POSTHOG_HOST;

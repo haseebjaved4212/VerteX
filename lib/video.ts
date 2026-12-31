@@ -6,17 +6,27 @@
  * Supported providers match the lesson schema's allowed hosts: YouTube, Vimeo, and Bunny Stream.
  */
 
+/** Supported embedded video hosting providers. */
 export type VideoProvider = "youtube" | "vimeo" | "bunny";
 
+/** Normalized provider identifier extracted from an allowlisted video URL. */
 export interface ParsedVideo {
+  /** Hosting provider matched from the URL hostname. */
   provider: VideoProvider;
   /** Provider-side id. For Bunny this is `<libraryId>/<videoId>`. */
   id: string;
 }
 
+/** Strict allowlist regex for provider video and library IDs. */
 const ID_PATTERN = /^[\w-]+$/;
 
-/** Returns null when the URL is not a supported, embeddable provider URL. */
+/**
+ * Parses an HTTPS lesson video URL into a safe `{ provider, id }` descriptor.
+ * Returns `null` when the URL is not a supported, embeddable provider URL.
+ *
+ * @param url - Raw video URL stored on the Sanity lesson document.
+ * @returns Parsed provider/id pair, or `null` if invalid or unsupported.
+ */
 export function parseVideoUrl(url: string | null | undefined): ParsedVideo | null {
   if (!url) return null;
 
@@ -57,13 +67,21 @@ export function parseVideoUrl(url: string | null | undefined): ParsedVideo | nul
   return null;
 }
 
+/** Options controlling generated iframe embed parameters. */
 interface EmbedOptions {
   /** Second to start playback at, from the `?t=` param on the lesson URL. */
   startSeconds?: number;
+  /** Whether playback should begin automatically when the iframe mounts. */
   autoplay?: boolean;
 }
 
-/** Builds the provider's own embed URL, using its own start and autoplay parameters. */
+/**
+ * Builds the provider's own embed URL, using its own start and autoplay parameters.
+ *
+ * @param video - Validated provider and video identifier from {@link parseVideoUrl}.
+ * @param options - Optional start offset and autoplay flags.
+ * @returns Safe HTTPS iframe embed URL for the provider.
+ */
 export function videoEmbedUrl(
   { provider, id }: ParsedVideo,
   { startSeconds = 0, autoplay = false }: EmbedOptions = {},
@@ -90,12 +108,19 @@ export function videoEmbedUrl(
   return `https://iframe.mediadelivery.net/embed/${id}?${params}`;
 }
 
+/** Human-readable provider names keyed by {@link VideoProvider}. */
 const PROVIDER_LABELS: Record<VideoProvider, string> = {
   youtube: "YouTube",
   vimeo: "Vimeo",
   bunny: "Bunny Stream",
 };
 
+/**
+ * Returns the display label for a supported video provider.
+ *
+ * @param provider - Video provider key.
+ * @returns Provider name suitable for UI text and iframe titles.
+ */
 export function videoProviderLabel(provider: VideoProvider) {
   return PROVIDER_LABELS[provider];
 }

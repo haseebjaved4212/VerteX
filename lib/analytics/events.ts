@@ -7,6 +7,7 @@
  * This module is imported from both server and client code, so it must stay free of `posthog-js`.
  */
 
+/** Canonical PostHog event names shared across server routes and client components. */
 export const ANALYTICS_EVENTS = {
   // Browsing
   catalogViewed: "catalog_viewed",

@@ -1,3 +1,5 @@
+![06. Auth & Analytics — Clerk, PostHog Telemetry & UI System](../public/readme/docs/06-auth-analytics.jpg)
+
 # 06. Auth, Analytics, Video Playback, and UI System
 
 This document details how authentication, telemetry, video embedding, and the design system work across the web application.

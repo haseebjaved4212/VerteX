@@ -1,3 +1,5 @@
+![04. Intelligent Search — Context MCP, OpenAI & Grounding](../public/readme/docs/04-intelligent-search.jpg)
+
 # 04. Intelligent Search and Context MCP
 
 VerteX's defining feature is natural-language search that returns ranked lesson and video-moment cards linking directly to the exact second in a lesson video. Every piece of this pipeline is designed to prevent hallucinated content, protect credentials, and keep latency predictable.

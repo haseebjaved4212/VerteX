@@ -1,3 +1,5 @@
+![03. Sanity CMS — Content Model, GROQ & TypeGen](../public/readme/docs/03-sanity-cms.jpg)
+
 # 03. Sanity CMS and Content Model
 
 VerteX stores all course catalog, curriculum, instructor, and video intelligence data in a private Sanity dataset. The schema is defined in `studio/schemaTypes/` and registered in `studio/schemaTypes/index.ts`.

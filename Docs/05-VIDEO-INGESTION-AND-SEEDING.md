@@ -1,3 +1,5 @@
+![05. Video Ingestion — Transcript Chunking & Seed Pipelines](../public/readme/docs/05-video-ingestion.jpg)
+
 # 05. Video Ingestion and Seeding Pipelines
 
 All content population and transcript processing in VerteX happen offline inside `studio/scripts/`. Neither pipeline runs in the Next.js request path, and neither requires a Sanity write token in `.env.local` because imports authenticate through the Sanity CLI (`sanity dataset import`).

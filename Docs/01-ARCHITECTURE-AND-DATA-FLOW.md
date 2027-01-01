@@ -1,3 +1,5 @@
+![01. Architecture — Dual-Workspace Data Flow & Caching](../public/readme/docs/01-architecture.jpg)
+
 # 01. Architecture and Data Flow
 
 VerteX separates content authoring, offline video processing, and learner-facing delivery into clear architectural layers. This document explains how those layers interact at runtime and build time.

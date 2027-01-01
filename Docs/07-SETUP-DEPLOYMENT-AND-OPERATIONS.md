@@ -1,3 +1,5 @@
+![07. Setup & Ops — Environment, Scripts & Deployment](../public/readme/docs/07-setup-ops.jpg)
+
 # 07. Setup, Deployment, and Operations
 
 This guide covers environment configuration, local development setup, all available commands, deployment order, security posture, and verified current implementation boundaries.

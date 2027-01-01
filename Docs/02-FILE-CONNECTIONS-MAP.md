@@ -1,3 +1,5 @@
+![02. File Connections — End-to-End Dependency & Module Map](../public/readme/docs/02-file-connections.jpg)
+
 # 02. File Connections Map
 
 This document maps every directory and key file in the VerteX repository, showing what each file exports, whether it runs on the server or client, and which files depend on it.

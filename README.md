@@ -42,6 +42,7 @@ The project is intentionally split into two deployable workspaces:
 
 ## Contents
 
+- [Documentation](#documentation)
 - [Features](#features)
 - [Architecture](#architecture)
 - [Technology](#technology)
@@ -55,6 +56,20 @@ The project is intentionally split into two deployable workspaces:
 - [Security notes](#security-notes)
 - [Deployment](#deployment)
 - [Troubleshooting](#troubleshooting)
+
+## Documentation
+
+Deep-dive technical guides for every layer of the platform live in [`Docs/`](Docs/):
+
+| Guide | Covers |
+| :--- | :--- |
+| [01. Architecture and Data Flow](Docs/01-ARCHITECTURE-AND-DATA-FLOW.md) | Dual-workspace setup, runtime data flow, and caching |
+| [02. File Connections Map](Docs/02-FILE-CONNECTIONS-MAP.md) | End-to-end dependency and module map across the repository |
+| [03. Sanity CMS and Content Model](Docs/03-SANITY-CMS-AND-CONTENT-MODEL.md) | Document/object schemas, GROQ queries, and TypeGen |
+| [04. Intelligent Search and Context MCP](Docs/04-INTELLIGENT-SEARCH-AND-MCP.md) | Context MCP integration, OpenAI search agent, and grounding |
+| [05. Video Ingestion and Seeding Pipelines](Docs/05-VIDEO-INGESTION-AND-SEEDING.md) | Seed catalog generation, transcript chunking, and NDJSON builds |
+| [06. Auth, Analytics, Video Playback, and UI System](Docs/06-AUTH-ANALYTICS-AND-UI-SYSTEM.md) | Clerk auth, PostHog telemetry, video embeds, and design system |
+| [07. Setup, Deployment, and Operations](Docs/07-SETUP-DEPLOYMENT-AND-OPERATIONS.md) | Environment variables, CLI scripts, deployment, and security |
 
 ## Features
 
